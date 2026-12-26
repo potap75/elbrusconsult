@@ -168,8 +168,11 @@ MIDDLEWARE = [
     # is set on the response on the way back out (default-setdefault, so
     # other layers can override).
     "core.middleware.SecurityHeadersMiddleware",
+    "core.middleware.GermanPreviewMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    # Language comes from the URL only: /de/... is German, all else English.
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -286,7 +289,12 @@ AXES_IPWARE_META_PRECEDENCE_ORDER = ["HTTP_X_FORWARDED_FOR", "REMOTE_ADDR"]
 # ----------------------------------------------------------------------------
 # Internationalization
 # ----------------------------------------------------------------------------
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "en"
+LANGUAGES = [("en", "English"), ("de", "Deutsch")]
+LOCALE_PATHS = [BACKEND_DIR / "locale"]
+# While False, /de/ works for review but is noindexed and nothing links to it:
+# no switcher on English pages, no hreflang, no sitemap entries.
+GERMAN_SITE_LIVE = env.bool("GERMAN_SITE_LIVE", default=False)
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True

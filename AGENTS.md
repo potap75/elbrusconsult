@@ -195,6 +195,22 @@ configured, so the call site doesn't need to guard.
 
 ---
 
+### German site (`/de/`)
+
+- English stays at the root, German is the same path under `/de/`. The language
+  comes only from the URL: no redirects by browser language.
+- `GERMAN_SITE_LIVE=False` (default) keeps `/de/` reachable for review but
+  noindex, out of the sitemap and linked from no English page. **Only switch it
+  on with the owner's explicit go-ahead.**
+- Interface text: `{% translate %}` / `gettext`, German in
+  `backend/locale/de/LC_MESSAGES/django.po`. After editing it run
+  `python manage.py compile_translations` and commit the `.mo` too (gettext is
+  not needed). `test_german.py` fails on missing or stale translations.
+- Database text: `<field>_de` columns, shown with `{{ obj|tr:"field" }}`. The
+  starting text is in `core/german_content.py` and only fills blank fields.
+- A blog post appears in German only once its German title and body are filled.
+- Privacy, terms and ads-engine are English only.
+
 ## Local development
 
 ### Prereqs

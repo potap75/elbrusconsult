@@ -8,6 +8,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.utils.decorators import method_decorator
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView, TemplateView
 from django_ratelimit.decorators import ratelimit
 
@@ -28,8 +29,8 @@ class SubscribeView(SeoMixin, FormView):
     template_name = "newsletter/subscribe.html"
     form_class = SubscribeForm
     success_url = reverse_lazy("newsletter-pending")
-    seo_title = "Newsletter"
-    seo_description = (
+    seo_title = _("Newsletter")
+    seo_description = _(
         "Monthly insights from Elbrus Cloud on cloud architecture, identity, "
         "controls, threat detection, and incident response."
     )
@@ -72,13 +73,13 @@ class SubscribeView(SeoMixin, FormView):
 
 class SubscribePendingView(SeoMixin, TemplateView):
     template_name = "newsletter/pending.html"
-    seo_title = "Check your inbox"
+    seo_title = _("Check your inbox")
     seo_robots = "noindex,follow"
 
 
 class ConfirmView(SeoMixin, TemplateView):
     template_name = "newsletter/confirmed.html"
-    seo_title = "Subscription confirmed"
+    seo_title = _("Subscription confirmed")
     seo_robots = "noindex,follow"
 
     def get(self, request, *args, **kwargs):
@@ -105,7 +106,7 @@ class ConfirmView(SeoMixin, TemplateView):
 
 class UnsubscribeView(SeoMixin, TemplateView):
     template_name = "newsletter/unsubscribed.html"
-    seo_title = "Unsubscribed"
+    seo_title = _("Unsubscribed")
     seo_robots = "noindex,follow"
 
     def get(self, request, *args, **kwargs):

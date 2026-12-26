@@ -30,6 +30,8 @@ from django.urls import reverse
 from django.utils import timezone as djtz
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 from django_ratelimit.decorators import ratelimit
 
@@ -53,16 +55,16 @@ class ScheduleView(SeoMixin, TemplateView):
     """Server-rendered page that hosts the React booking island."""
 
     template_name = "scheduling/index.html"
-    seo_title = "Book a consultation"
-    seo_description = (
+    seo_title = _("Book a consultation")
+    seo_description = _(
         "Pick a time that works for you and book a video consultation with a "
         "senior Elbrus Cloud consultant."
     )
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Schedule", "url": "/schedule/"},
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("Schedule"), "url": reverse("schedule")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:

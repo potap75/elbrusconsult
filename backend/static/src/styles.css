@@ -240,3 +240,10 @@
     transition: none !important;
   }
 }
+
+/* German compounds overflow narrow cards and phone headings without breaks. */
+:lang(de) :is(h1, h2, h3, h4) {
+  hyphens: auto;
+    hyphenate-limit-chars: 12 5 4;
+  overflow-wrap: break-word;
+}

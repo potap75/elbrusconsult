@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
   {% url 'services-list' as services_url %}
   {% url 'blog-list' as blog_url %}
-  {% include "partials/_status_card.html" with status_icon="paper-airplane" status_eyebrow="Message sent" status_heading="Thanks — we got your message." status_lead="A consultant will reach out shortly. In the meantime, feel free to browse our work." status_primary_cta_label="Explore services" status_primary_cta_url=services_url status_secondary_cta_label="Read the blog" status_secondary_cta_url=blog_url %}
+  {% include "partials/_status_card.html" with status_icon="paper-airplane" status_eyebrow=_("Message sent") status_heading=_("Thanks — we got your message.") status_lead=_("A consultant will reach out shortly. In the meantime, feel free to browse our work.") status_primary_cta_label=_("Explore services") status_primary_cta_url=services_url status_secondary_cta_label=_("Read the blog") status_secondary_cta_url=blog_url %}
 {% endblock %}

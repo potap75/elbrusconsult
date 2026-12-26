@@ -189,7 +189,7 @@
   window.dataLayer = window.dataLayer || [];
   window.elbrusTrack = function (name, payload) {
     if (!name) { return; }
-    var event = { event: String(name) };
+    var event = { event: String(name), language: document.documentElement.lang };
     if (payload && typeof payload === "object") {
       for (var k in payload) {
         if (Object.prototype.hasOwnProperty.call(payload, k)) {

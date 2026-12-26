@@ -1,0 +1,11 @@
+{% load i18n %}{% comment %}
+Links to this page in the other language. ``language_links`` is only set while
+the German site is live, or on German pages during preview (see core.i18n).
+{% endcomment %}<span class="inline-flex items-center gap-2" role="group" aria-label="{% translate "Language" %}">
+  {% for link in language_links %}
+    {% if not forloop.first %}<span aria-hidden="true" class="text-slate-400">/</span>{% endif %}
+    <a href="{{ link.url }}" lang="{{ link.code }}" hreflang="{{ link.code }}"
+       {% if link.current %}aria-current="true"{% endif %}
+       class="transition-colors {% if dark %}hover:text-white{% else %}hover:text-summit-700{% endif %} {% if link.current %}font-semibold{% endif %}">{{ link.name }}</a>
+  {% endfor %}
+</span>

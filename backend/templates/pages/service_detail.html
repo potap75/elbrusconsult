@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n i18n_extras %}
 {% load icons seo_tags %}
 
 {% block extra_head %}
@@ -18,13 +19,13 @@
          aria-hidden="true"></div>
 
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-      <nav aria-label="Breadcrumb" class="text-sm text-summit-200">
+      <nav aria-label="{% translate "Breadcrumb" %}" class="text-sm text-summit-200">
         <ol class="flex flex-wrap items-center gap-2">
-          <li><a class="transition-colors hover:text-white" href="{% url 'home' %}">Home</a></li>
+          <li><a class="transition-colors hover:text-white" href="{% url 'home' %}">{% translate "Home" %}</a></li>
           <li aria-hidden="true" class="text-summit-300">/</li>
-          <li><a class="transition-colors hover:text-white" href="{% url 'services-list' %}">Services</a></li>
+          <li><a class="transition-colors hover:text-white" href="{% url 'services-list' %}">{% translate "Services" %}</a></li>
           <li aria-hidden="true" class="text-summit-300">/</li>
-          <li class="text-white">{{ service.name }}</li>
+          <li class="text-white">{{ service|tr:"name" }}</li>
         </ol>
       </nav>
 
@@ -32,15 +33,15 @@
         <span class="tile-gradient inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-white shadow-tile-glow ring-1 ring-white/15">
           {% heroicon service.icon|default:"sparkles" class="h-7 w-7" %}
         </span>
-        <p class="text-aurora-300 text-sm font-semibold uppercase tracking-[0.2em]">Service</p>
+        <p class="text-aurora-300 text-sm font-semibold uppercase tracking-[0.2em]">{% translate "Service" %}</p>
       </div>
 
       <h1 class="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-tight"
           data-reveal="card">
-        {{ service.name }}
+        {{ service|tr:"name" }}
       </h1>
       <p class="mt-4 text-lg text-summit-100 max-w-2xl"
-         data-reveal="card" data-reveal-stagger="1">{{ service.tagline }}</p>
+         data-reveal="card" data-reveal-stagger="1">{{ service|tr:"tagline" }}</p>
     </div>
   </section>
 
@@ -50,7 +51,7 @@
     <article class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
       <p class="font-display text-xl leading-relaxed text-slate-800"
          data-reveal="card">
-        {{ service.summary }}
+        {{ service|tr:"summary" }}
       </p>
 
       {% if body_html %}
@@ -62,23 +63,23 @@
       <aside class="mt-16 card-glass relative flex flex-col gap-4 p-8 lg:p-10"
              data-reveal="card">
         {% include "partials/_service_icon_tile.html" with icon="paper-airplane" %}
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Take the next step</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Take the next step" %}</p>
         <h2 class="font-display text-2xl font-semibold tracking-tight text-slate-900">
-          Want to talk about {{ service.name }}?
+          {% blocktranslate trimmed with name=service|tr:"name" %}Want to talk about {{ name }}?{% endblocktranslate %}
         </h2>
         <p class="text-slate-600 leading-relaxed">
-          Book a free 30-minute consultation or drop us a note &mdash; a senior consultant
-          will respond personally.
+          {% blocktranslate trimmed %}Book a free 30-minute consultation or drop us a note &mdash; a senior consultant
+          will respond personally.{% endblocktranslate %}
         </p>
         <div class="mt-2 flex flex-wrap gap-3">
           <a href="{% url 'schedule' %}"
              class="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-summit-700 via-summit-600 to-aurora-700 px-4 py-2 text-white font-semibold shadow-sm transition hover:shadow-[0_8px_24px_-12px_rgba(0,217,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
-            Schedule a call
+            {% translate "Schedule a call" %}
             {% heroicon "arrow-right" class="h-4 w-4" %}
           </a>
           <a href="{% url 'contact' %}"
              class="inline-flex items-center rounded-md border border-slate-300 bg-white/60 px-4 py-2 text-slate-700 font-medium hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-summit-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
-            Contact us
+            {% translate "Contact us" %}
           </a>
         </div>
         <span class="card-glass-glow" aria-hidden="true"></span>

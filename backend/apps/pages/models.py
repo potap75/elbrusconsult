@@ -5,6 +5,8 @@ from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
 
+from core.i18n import is_german, tr
+
 
 class Service(models.Model):
     """A consulting service / area of expertise.
@@ -40,6 +42,15 @@ class Service(models.Model):
 
     meta_description = models.CharField(max_length=180, blank=True)
 
+    # German text; see core.i18n.tr. Blank falls back to English.
+    name_de = models.CharField("name (German)", max_length=80, blank=True)
+    tagline_de = models.CharField("tagline (German)", max_length=180, blank=True)
+    summary_de = models.TextField("summary (German)", blank=True)
+    body_markdown_de = models.TextField("body markdown (German)", blank=True)
+    meta_description_de = models.CharField(
+        "meta description (German)", max_length=180, blank=True
+    )
+
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -59,4 +70,8 @@ class Service(models.Model):
 
     @property
     def seo_description(self) -> str:
-        return self.meta_description or self.tagline
+        if is_german() and self.meta_description_de:
+            return self.meta_description_de
+        if self.meta_description and not is_german():
+            return self.meta_description
+        return tr(self, "tagline")

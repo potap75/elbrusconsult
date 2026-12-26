@@ -400,3 +400,16 @@ class AttributionMiddleware:
 # Keep http_date importable here in case future hooks need it (CSP report-uri,
 # Set-Cookie expires, ...). Suppress the unused warning by re-exporting.
 _ = http_date
+
+
+class GermanPreviewMiddleware:
+    """Keep German pages out of search engines until the site goes live."""
+
+    def __init__(self, get_response: Callable[[HttpRequest], HttpResponse]) -> None:
+        self.get_response = get_response
+
+    def __call__(self, request: HttpRequest) -> HttpResponse:
+        response = self.get_response(request)
+        if not settings.GERMAN_SITE_LIVE and request.path.startswith("/de/"):
+            response["X-Robots-Tag"] = "noindex, nofollow"
+        return response

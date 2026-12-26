@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 
 class SubscribeForm(forms.Form):
@@ -7,7 +8,7 @@ class SubscribeForm(forms.Form):
             attrs={
                 "class": "form-input",
                 "autocomplete": "email",
-                "placeholder": "you@example.com",
+                "placeholder": _("you@example.com"),
                 "required": True,
             }
         )

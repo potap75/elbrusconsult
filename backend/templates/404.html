@@ -1,0 +1,8 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+  {% url 'home' as home_url %}
+  {% url 'contact' as contact_url %}
+  {% include "partials/_status_card.html" with status_tone="info" status_icon="magnifying-glass" status_eyebrow="404" status_heading=_("Page not found") status_lead=_("This page doesn't exist or has moved.") status_primary_cta_label=_("Back to home") status_primary_cta_url=home_url status_secondary_cta_label=_("Contact us") status_secondary_cta_url=contact_url %}
+{% endblock %}

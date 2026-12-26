@@ -10,3 +10,4 @@ factory_boy>=3.3,<4.0
 # Linting / formatting (also configured in pyproject.toml)
 ruff>=0.6,<1.0
 black>=24.8,<26.0
+polib>=1.2,<2.0            # compiles locale/*.po without the gettext tools

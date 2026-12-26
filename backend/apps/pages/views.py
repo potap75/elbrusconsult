@@ -5,8 +5,12 @@ from typing import Any
 
 from django.conf import settings
 from django.shortcuts import get_object_or_404
+from django.urls import reverse
+from django.utils.translation import get_language, gettext
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import DetailView, ListView, TemplateView
 
+from core.i18n import tr
 from core.sanitize import safe_html
 from core.schema import breadcrumb_schema
 from core.seo import SeoMixin
@@ -16,8 +20,8 @@ from .models import Service
 
 class HomeView(SeoMixin, TemplateView):
     template_name = "pages/home.html"
-    seo_title = "Cloud Architecture & Cybersecurity Consulting"
-    seo_description = (
+    seo_title = _("Cloud Architecture & Cybersecurity Consulting")
+    seo_description = _(
         "Find your security gaps, put the right controls in place, and test that "
         "they hold. Risk, controls, and testing from senior consultants."
     )
@@ -35,8 +39,8 @@ class HomeView(SeoMixin, TemplateView):
 
 class AboutView(SeoMixin, TemplateView):
     template_name = "pages/about.html"
-    seo_title = "About Elbrus Cloud"
-    seo_description = (
+    seo_title = _("About Elbrus Cloud")
+    seo_description = _(
         "A boutique consultancy focused on cloud architecture and cybersecurity. "
         "Over two decades of experience securing applications, networks, "
         "operations, and data."
@@ -44,8 +48,8 @@ class AboutView(SeoMixin, TemplateView):
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "About", "url": "/about/"},
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("About"), "url": reverse("about")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -64,8 +68,8 @@ class PrivacyView(SeoMixin, TemplateView):
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Privacy", "url": "/privacy/"},
+            {"name": "Home", "url": reverse("home")},
+            {"name": "Privacy", "url": reverse("privacy")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -84,8 +88,8 @@ class TermsView(SeoMixin, TemplateView):
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Terms of Service", "url": "/terms/"},
+            {"name": "Home", "url": reverse("home")},
+            {"name": "Terms of Service", "url": reverse("terms")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -112,8 +116,8 @@ class AdsEngineView(SeoMixin, TemplateView):
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Ads Engine", "url": "/ads-engine/"},
+            {"name": "Home", "url": reverse("home")},
+            {"name": "Ads Engine", "url": reverse("ads-engine")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -126,8 +130,8 @@ class ServiceListView(SeoMixin, ListView):
     template_name = "pages/service_list.html"
     model = Service
     context_object_name = "services"
-    seo_title = "Consulting Services"
-    seo_description = (
+    seo_title = _("Consulting Services")
+    seo_description = _(
         "Security risk assessments, controls, and testing from Elbrus Cloud, plus "
         "CloudStart, our managed Azure foundation for growing businesses."
     )
@@ -137,8 +141,8 @@ class ServiceListView(SeoMixin, ListView):
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Services", "url": "/services/"},
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("Services"), "url": reverse("services-list")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -157,30 +161,31 @@ class ServiceDetailView(SeoMixin, DetailView):
         return Service.objects.filter(is_published=True)
 
     def get_seo_title(self) -> str:
-        return self.object.name
+        return tr(self.object, "name")
 
     def get_seo_description(self) -> str:
         return self.object.seo_description
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Services", "url": "/services/"},
-            {"name": self.object.name, "url": self.object.get_absolute_url()},
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("Services"), "url": reverse("services-list")},
+            {"name": tr(self.object, "name"), "url": self.object.get_absolute_url()},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
         context["body_html"] = safe_html(
-            self.object.body_markdown,
+            tr(self.object, "body_markdown"),
             extensions=["extra", "sane_lists", "smarty"],
         )
         context["service_schema"] = {
             "@context": "https://schema.org",
             "@type": "Service",
-            "name": self.object.name,
+            "name": tr(self.object, "name"),
             "description": self.object.seo_description,
             "url": f"{settings.SITE_URL}{self.object.get_absolute_url()}",
+            "inLanguage": get_language(),
             "provider": {
                 "@type": "Organization",
                 "name": settings.SITE_NAME,

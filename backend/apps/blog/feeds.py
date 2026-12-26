@@ -4,28 +4,33 @@ from __future__ import annotations
 from django.conf import settings
 from django.contrib.syndication.views import Feed
 from django.urls import reverse
+from django.utils.translation import gettext_lazy as _
+
+from core.i18n import tr
 
 from .models import Post
 
 
 class LatestPostsFeed(Feed):
     title = f"{settings.SITE_NAME} - Blog"
-    link = "/blog/"
-    description = "Latest insights on cloud architecture and cybersecurity."
+    description = _("Latest insights on cloud architecture and cybersecurity.")
 
     def __call__(self, request, *args, **kwargs):
         # Refresh title each call so SITE_NAME tweaks reflect immediately.
         self.title = f"{settings.SITE_NAME} - Blog"
         return super().__call__(request, *args, **kwargs)
 
+    def link(self) -> str:
+        return reverse("blog-list")
+
     def items(self):
-        return Post.published.all()[:20]
+        return Post.published.for_language()[:20]
 
     def item_title(self, item: Post) -> str:
-        return item.title
+        return tr(item, "title")
 
     def item_description(self, item: Post) -> str:
-        return item.excerpt
+        return tr(item, "excerpt")
 
     def item_link(self, item: Post) -> str:
         return item.get_absolute_url()

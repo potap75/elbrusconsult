@@ -10,6 +10,7 @@ from django.utils import timezone
 
 from datetime import time
 
+from core.german_content import load_blog, load_services
 from blog.models import Category, Post
 from newsletter.models import Subscriber  # noqa: F401 (imported for migration safety)
 from pages.models import Service
@@ -419,5 +420,8 @@ class Command(BaseCommand):
             self.stdout.write(self.style.SUCCESS(f"Sample post created: {post.title}"))
         else:
             self.stdout.write(f"Sample post already present: {post.title}")
+
+        load_services(Service)
+        load_blog(Category, Post)
 
         self.stdout.write(self.style.SUCCESS("Seed complete."))

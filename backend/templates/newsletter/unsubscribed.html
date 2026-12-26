@@ -1,7 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
   {% url 'home' as home_url %}
+  {% autoescape off %}{% blocktranslate trimmed asvar lead with email=subscriber.email %}
+    {{ email }} will no longer receive newsletters from us. Sorry to see you go — you're welcome back any time.
+  {% endblocktranslate %}{% endautoescape %}
   {% url 'newsletter-subscribe' as resubscribe_url %}
-  {% include "partials/_status_card.html" with status_tone="farewell" status_icon="hand-raised" status_eyebrow="Unsubscribed" status_heading="You've been unsubscribed." status_lead=subscriber.email|add:" will no longer receive newsletters from us. Sorry to see you go — you're welcome back any time." status_primary_cta_label="Back to home" status_primary_cta_url=home_url status_secondary_cta_label="Resubscribe" status_secondary_cta_url=resubscribe_url %}
+  {% include "partials/_status_card.html" with status_tone="farewell" status_icon="hand-raised" status_eyebrow=_("Unsubscribed") status_heading=_("You've been unsubscribed.") status_lead=lead status_primary_cta_label=_("Back to home") status_primary_cta_url=home_url status_secondary_cta_label=_("Resubscribe") status_secondary_cta_url=resubscribe_url %}
 {% endblock %}

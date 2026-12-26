@@ -1,15 +1,17 @@
-from django.contrib.sitemaps import Sitemap
+from core.sitemaps import BilingualSitemap
 
 from .models import Post
 
 
-class BlogPostSitemap(Sitemap):
+class BlogPostSitemap(BilingualSitemap):
     changefreq = "weekly"
     priority = 0.6
-    protocol = "https"
 
     def items(self):
         return Post.published.all()
+
+    def has_german(self, item: Post) -> bool:
+        return item.has_german
 
     def lastmod(self, obj: Post):
         return obj.updated_at

@@ -27,6 +27,18 @@ class PostAdmin(admin.ModelAdmin):
     autocomplete_fields = ("category", "tags", "author")
     fieldsets = (
         (None, {"fields": ("title", "slug", "excerpt", "body_markdown")}),
+        (
+            "German",
+            {
+                "fields": (
+                    "title_de",
+                    "excerpt_de",
+                    "body_markdown_de",
+                    "hero_image_alt_de",
+                    "meta_description_de",
+                )
+            },
+        ),
         ("Hero", {"fields": ("hero_image", "hero_image_alt")}),
         ("Taxonomy", {"fields": ("author", "category", "tags")}),
         ("Publishing", {"fields": ("status", "published_at")}),
