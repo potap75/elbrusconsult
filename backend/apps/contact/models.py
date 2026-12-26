@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from core.i18n import RECORD_LANGUAGES
 from django.db import models
 
 
@@ -9,6 +10,12 @@ class ContactMessage(models.Model):
     company = models.CharField(max_length=120, blank=True)
     subject = models.CharField(max_length=180, blank=True)
     message = models.TextField()
+    language = models.CharField(
+        max_length=5,
+        choices=RECORD_LANGUAGES,
+        default="en",
+        help_text="Language the customer used. Emails to them use it too.",
+    )
 
     submitted_at = models.DateTimeField(auto_now_add=True)
     ip_address = models.GenericIPAddressField(null=True, blank=True)

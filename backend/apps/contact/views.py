@@ -2,6 +2,11 @@ from __future__ import annotations
 
 from typing import Any
 
+from core.attribution import get_attribution_snapshot
+from core.i18n import current_language
+from core.net import get_client_ip
+from core.schema import breadcrumb_schema
+from core.seo import SeoMixin
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import EmailMessage
@@ -11,11 +16,6 @@ from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView, TemplateView
 from django_ratelimit.decorators import ratelimit
-
-from core.attribution import get_attribution_snapshot
-from core.net import get_client_ip
-from core.schema import breadcrumb_schema
-from core.seo import SeoMixin
 
 from .forms import ContactForm
 
@@ -39,6 +39,7 @@ class ContactView(SeoMixin, FormView):
         instance.ip_address = get_client_ip(self.request)
         instance.user_agent = self.request.META.get("HTTP_USER_AGENT", "")[:500]
         instance.attribution = get_attribution_snapshot(self.request)
+        instance.language = current_language()
         instance.save()
 
         try:
@@ -49,6 +50,7 @@ class ContactView(SeoMixin, FormView):
                 f"Email:   {instance.email}\n"
                 f"Company: {instance.company or '-'}\n"
                 f"Subject: {instance.subject or '-'}\n"
+                f"Language: {instance.get_language_display()}\n"
                 f"---\n"
                 f"{instance.message}\n"
             )

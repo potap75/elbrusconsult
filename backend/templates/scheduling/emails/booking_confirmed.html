@@ -11,16 +11,10 @@
       <tr>
         <td style="padding: 4px 12px 4px 0; color: #475569;">When</td>
         <td style="padding: 4px 0;">
-          {{ booking.start_at|date:"l, F j, Y" }} at {{ booking.start_at|date:"H:i" }} UTC
+          {{ when }}
           <span style="color: #64748b;">({{ booking.appointment_type.duration_minutes }} min)</span>
         </td>
       </tr>
-      {% if booking.customer_timezone %}
-      <tr>
-        <td style="padding: 4px 12px 4px 0; color: #475569;">Your timezone</td>
-        <td style="padding: 4px 0;">{{ booking.customer_timezone }}</td>
-      </tr>
-      {% endif %}
       {% if booking.appointment_type.location_instructions %}
       <tr>
         <td style="padding: 4px 12px 4px 0; color: #475569;">Where</td>

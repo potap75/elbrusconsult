@@ -58,6 +58,9 @@ SITE_URL = env("SITE_URL", default="https://elbruscloud.com").rstrip("/")
 SITE_DEFAULT_OG_IMAGE = env(
     "SITE_DEFAULT_OG_IMAGE", default="/static/img/og-default.png"
 )
+SITE_DEFAULT_OG_IMAGE_DE = env(
+    "SITE_DEFAULT_OG_IMAGE_DE", default="/static/img/og-default-de.png"
+)
 SITE_TWITTER_HANDLE = env("SITE_TWITTER_HANDLE", default="")
 INFO_EMAIL = env("INFO_EMAIL", default="info@elbruscloud.com")
 CONTACT_RECIPIENT_EMAIL = env("CONTACT_RECIPIENT_EMAIL", default=INFO_EMAIL)

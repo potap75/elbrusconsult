@@ -210,6 +210,12 @@ configured, so the call site doesn't need to guard.
   starting text is in `core/german_content.py` and only fills blank fields.
 - A blog post appears in German only once its German title and body are filled.
 - Privacy, terms and ads-engine are English only.
+- Booking calendar text is in `frontend/scheduling-island/src/i18n.ts` (typed, so
+  a missing key fails the build). The page passes `data-locale` and the `/de/` API
+  addresses; the API answers in the language of its address.
+- `ContactMessage`, `Subscriber` and `Booking` store `language`. Customer emails
+  use it, whoever triggers them; staff emails are always English. German booking
+  emails are in `templates/scheduling/emails/de/`: change both folders together.
 
 ## Local development
 

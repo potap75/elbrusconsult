@@ -25,6 +25,10 @@ msgstr ""
 "%(email)s erhält keinen Newsletter mehr von uns. Schade, dass Sie gehen – Sie sind "
 "jederzeit wieder willkommen."
 
+#, python-format
+msgid "%(type)s with %(site)s."
+msgstr "%(type)s mit %(site)s. Das Gespräch findet auf Englisch statt."
+
 msgid "30-min discovery calls land instantly on your calendar."
 msgstr "Erstgespräche von 30 Minuten stehen sofort in Ihrem Kalender."
 
@@ -109,6 +113,9 @@ msgstr ""
 "Arbeiten Sie bereits mit uns? Für bestehende Kunden übernehmen wir auch individuelle "
 "Entwicklung, etwa interne Werkzeuge, Schnittstellen und Automatisierung."
 
+msgid "Appointment"
+msgstr "Termin"
+
 msgid "Back to home"
 msgstr "Zur Startseite"
 
@@ -125,6 +132,9 @@ msgstr ""
 "Buchen Sie ein kostenloses Gespräch von 30 Minuten oder schreiben Sie uns &ndash; Sie "
 "erhalten eine persönliche Antwort von erfahrenen Fachleuten."
 
+msgid "Booking cancelled"
+msgstr "Termin abgesagt"
+
 msgid "Breadcrumb"
 msgstr "Brotkrumennavigation"
 
@@ -137,6 +147,15 @@ msgid ""
 msgstr ""
 "Rufen Sie unsere Beratungshotline für Cybersicherheit an und erhalten Sie sofort Rat "
 "zu Architektur, Sicherheitsmaßnahmen oder Vorfällen."
+
+msgid "Cancel booking"
+msgstr "Termin absagen"
+
+msgid "Cancel this booking? This cannot be undone."
+msgstr "Möchten Sie diesen Termin absagen? Das kann nicht rückgängig gemacht werden."
+
+msgid "Cancelled"
+msgstr "Abgesagt"
 
 msgid "Categories"
 msgstr "Kategorien"
@@ -174,6 +193,13 @@ msgstr "Unternehmen"
 msgid "Company (optional)"
 msgstr "Unternehmen (optional)"
 
+#, python-format
+msgid "Confirm your %(site)s newsletter subscription"
+msgstr "Bestätigen Sie Ihre Anmeldung zum Newsletter von %(site)s"
+
+msgid "Confirmed"
+msgstr "Bestätigt"
+
 msgid "Consulting Services"
 msgstr "Beratungsleistungen"
 
@@ -191,6 +217,9 @@ msgstr "Cookie-Einwilligung"
 
 msgid "Cookie settings"
 msgstr "Cookie-Einstellungen"
+
+msgid "Customer notes:"
+msgstr "Ihre Anmerkungen:"
 
 msgid ""
 "Cybersecurity has never been more important. We bring the rigor of established "
@@ -218,6 +247,9 @@ msgstr "E-Mail"
 
 msgid "Email address"
 msgstr "E-Mail-Adresse"
+
+msgid "Enter a valid email address."
+msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
 
 msgid ""
 "Every engagement leaves your team with documented procedures, runbooks, and the "
@@ -282,6 +314,26 @@ msgstr "Mehr davon lesen"
 msgid "Get the next issue."
 msgstr "Erhalten Sie die nächste Ausgabe."
 
+#, python-format
+msgid ""
+"Hi,\n"
+"\n"
+"Please confirm your subscription to the %(site)s newsletter by clicking the link below:\n"
+"\n"
+"%(url)s\n"
+"\n"
+"If you didn't request this, you can ignore this email.\n"
+msgstr ""
+"Guten Tag,\n"
+"\n"
+"bitte bestätigen Sie Ihre Anmeldung zum Newsletter von %(site)s über diesen Link:\n"
+"\n"
+"%(url)s\n"
+"\n"
+"Der Newsletter erscheint derzeit auf Englisch.\n"
+"\n"
+"Falls Sie sich nicht angemeldet haben, können Sie diese E-Mail ignorieren.\n"
+
 msgid "Hire me"
 msgstr "Jetzt anfragen"
 
@@ -328,6 +380,16 @@ msgstr "Mehr erfahren"
 msgid "Let's work together."
 msgstr "Arbeiten wir zusammen."
 
+msgid "Manage or cancel your scheduled consultation."
+msgstr "Verschieben Sie Ihr Beratungsgespräch oder sagen Sie es ab."
+
+#, python-format
+msgid "Manage this booking: %(url)s"
+msgstr "Termin verwalten: %(url)s"
+
+msgid "Manage your booking"
+msgstr "Termin verwalten"
+
 msgid "Message"
 msgstr "Nachricht"
 
@@ -372,6 +434,9 @@ msgstr "Keine Beiträge zu &bdquo;%(query)s&ldquo; gefunden."
 msgid "Not sure where to start?"
 msgstr "Noch unsicher, wo Sie beginnen sollen?"
 
+msgid "Notes"
+msgstr "Anmerkungen"
+
 msgid ""
 "One short, focused email per month &mdash; cloud architecture, identity, controls, and"
 " the occasional incident postmortem."
@@ -412,6 +477,9 @@ msgstr "Seitennavigation"
 
 msgid "Paid advisory line"
 msgstr "Kostenpflichtige Beratungshotline"
+
+msgid "Pending"
+msgstr "Offen"
 
 msgid ""
 "Pick a time that works for you and book a video consultation with a senior Elbrus "
@@ -465,6 +533,19 @@ msgstr "Zum Blog"
 
 msgid "Ready to start?"
 msgstr "Bereit für den ersten Schritt?"
+
+msgid "Reason (optional)"
+msgstr "Grund (optional)"
+
+msgid "Reschedule"
+msgstr "Termin verschieben"
+
+msgid ""
+"Reschedule or cancel below. Changes are reflected immediately and we'll email a "
+"confirmation."
+msgstr ""
+"Hier können Sie den Termin verschieben oder absagen. Änderungen gelten sofort, und Sie"
+" erhalten eine Bestätigung per E-Mail."
 
 msgid "Resubscribe"
 msgstr "Erneut anmelden"
@@ -553,6 +634,9 @@ msgstr ""
 " auf Azure umsteigen möchten. Auch bei allen weiteren Sicherheitsthemen sind wir für "
 "Sie da."
 
+msgid "Status"
+msgstr "Status"
+
 msgid "Stay in touch"
 msgstr "In Kontakt bleiben"
 
@@ -620,8 +704,33 @@ msgstr ""
 "Danke, %(email)s – Ihre Anmeldung ist bestätigt. Die erste Ausgabe kommt in Kürze in "
 "Ihr Postfach."
 
+msgid "That time is no longer available."
+msgstr "Dieser Termin ist nicht mehr verfügbar. Bitte wählen Sie einen anderen."
+
+msgid "That time was just booked. Please pick another."
+msgstr "Dieser Termin wurde soeben vergeben. Bitte wählen Sie einen anderen."
+
 msgid "The booking calendar requires JavaScript."
 msgstr "Der Buchungskalender benötigt JavaScript."
+
+msgid ""
+"This appointment has been cancelled. You can book a new time whenever you're ready."
+msgstr "Dieser Termin wurde abgesagt. Sie können jederzeit einen neuen buchen."
+
+#, python-format
+msgid ""
+"This booking has been cancelled. To book a new time, <a href=\"%(schedule_url)s\" "
+"class=\"font-semibold text-summit-700 hover:text-aurora-700\">visit the booking "
+"page</a>."
+msgstr ""
+"Dieser Termin wurde abgesagt. <a href=\"%(schedule_url)s\" class=\"font-semibold text-"
+"summit-700 hover:text-aurora-700\">Buchen Sie hier einen neuen Termin</a>."
+
+msgid "This booking is in the past and can no longer be changed."
+msgstr "Dieser Termin liegt in der Vergangenheit und kann nicht mehr geändert werden."
+
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
 
 msgid "This page doesn't exist or has moved."
 msgstr "Diese Seite gibt es nicht oder sie wurde verschoben."
@@ -698,6 +807,12 @@ msgstr ""
 msgid "We&rsquo;ll point you to the right engagement."
 msgstr "Wir zeigen Ihnen den passenden Einstieg."
 
+msgid "When"
+msgstr "Wann"
+
+msgid "Where"
+msgstr "Ort"
+
 msgid "Why Elbrus Cloud"
 msgstr "Warum Elbrus Cloud"
 
@@ -717,11 +832,29 @@ msgstr ""
 msgid "You've been unsubscribed."
 msgstr "Sie wurden abgemeldet."
 
+msgid "Your booking"
+msgstr "Ihr Termin"
+
 msgid "Your message was received. We will reply soon."
 msgstr "Ihre Nachricht ist angekommen. Wir antworten in Kürze."
 
 msgid "Your name"
 msgstr "Ihr Name"
+
+#, python-format
+msgid "[%(site)s] Booking cancelled: %(type)s"
+msgstr "[%(site)s] Termin abgesagt: %(type)s"
+
+#, python-format
+msgid "[%(site)s] Booking confirmed: %(type)s"
+msgstr "[%(site)s] Termin bestätigt: %(type)s"
+
+#, python-format
+msgid "[%(site)s] Booking rescheduled: %(type)s"
+msgstr "[%(site)s] Termin verschoben: %(type)s"
+
+msgid "min"
+msgstr "Min."
 
 msgid "peak precision"
 msgstr "präzise bis zum Gipfel"

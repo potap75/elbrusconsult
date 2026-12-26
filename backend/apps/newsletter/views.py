@@ -2,19 +2,18 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.contrib import messages
+from core.attribution import get_attribution_snapshot
+from core.i18n import current_language
+from core.net import get_client_ip
+from core.seo import SeoMixin
 from django.http import HttpResponse
-from django.shortcuts import get_object_or_404, redirect, render
+from django.shortcuts import get_object_or_404
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views.generic import FormView, TemplateView
 from django_ratelimit.decorators import ratelimit
-
-from core.attribution import get_attribution_snapshot
-from core.net import get_client_ip
-from core.seo import SeoMixin
 
 from .forms import SubscribeForm
 from .models import Subscriber
@@ -38,12 +37,14 @@ class SubscribeView(SeoMixin, FormView):
     def form_valid(self, form: SubscribeForm) -> HttpResponse:
         email = form.cleaned_data["email"].lower().strip()
         attribution = get_attribution_snapshot(self.request)
+        language = current_language()
         subscriber, created = Subscriber.objects.get_or_create(
             email=email,
             defaults={
                 "source": "/newsletter/",
                 "ip_address": get_client_ip(self.request),
                 "attribution": attribution,
+                "language": language,
             },
         )
         # If they previously unsubscribed, allow them to re-confirm.
@@ -52,18 +53,21 @@ class SubscribeView(SeoMixin, FormView):
             subscriber.confirmed_at = None
             subscriber.ip_address = get_client_ip(self.request)
             subscriber.attribution = attribution
+            subscriber.language = language
             subscriber.save(
                 update_fields=[
                     "unsubscribed_at",
                     "confirmed_at",
                     "ip_address",
                     "attribution",
+                    "language",
                 ]
             )
         elif not created:
             subscriber.ip_address = get_client_ip(self.request)
             subscriber.attribution = attribution
-            subscriber.save(update_fields=["ip_address", "attribution"])
+            subscriber.language = language
+            subscriber.save(update_fields=["ip_address", "attribution", "language"])
 
         if not subscriber.is_confirmed:
             send_confirmation_email(subscriber, self.request)

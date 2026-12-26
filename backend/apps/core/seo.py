@@ -10,6 +10,8 @@ from typing import Any
 
 from django.conf import settings
 
+from core.i18n import default_og_image
+
 
 class SeoMixin:
     seo_title: str | None = None
@@ -32,7 +34,7 @@ class SeoMixin:
         return self.seo_og_type
 
     def get_seo_og_image(self) -> str:
-        return self.seo_og_image or settings.SITE_DEFAULT_OG_IMAGE
+        return self.seo_og_image or default_og_image()
 
     def get_seo_canonical_path(self) -> str:
         if self.seo_canonical_path is not None:

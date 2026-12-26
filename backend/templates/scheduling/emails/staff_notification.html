@@ -10,6 +10,7 @@
       <tr><td style="padding: 4px 12px 4px 0; color: #475569;">Phone</td><td>{{ booking.phone|default:"-" }}</td></tr>
       <tr><td style="padding: 4px 12px 4px 0; color: #475569;">Service</td><td>{% if booking.service %}{{ booking.service.name }}{% else %}-{% endif %}</td></tr>
       <tr><td style="padding: 4px 12px 4px 0; color: #475569;">Customer TZ</td><td>{{ booking.customer_timezone|default:"-" }}</td></tr>
+      <tr><td style="padding: 4px 12px 4px 0; color: #475569;">Language</td><td>{{ booking.get_language_display }}</td></tr>
       {% if booking.rescheduled_from %}
       <tr><td style="padding: 4px 12px 4px 0; color: #475569;">Rescheduled from</td><td>{{ booking.rescheduled_from.start_at|date:"Y-m-d H:i" }} UTC</td></tr>
       {% endif %}

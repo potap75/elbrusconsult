@@ -16,9 +16,17 @@ from django.utils.translation import get_language
 
 logger = logging.getLogger(__name__)
 
+# Choices for the ``language`` stored on contact messages, subscribers and bookings.
+RECORD_LANGUAGES = [("en", "English"), ("de", "German")]
+
 
 def is_german() -> bool:
     return get_language() == "de"
+
+
+def current_language() -> str:
+    """The active language, as stored on records."""
+    return "de" if is_german() else "en"
 
 
 def tr(obj: Any, field: str) -> Any:
@@ -32,6 +40,13 @@ def tr(obj: Any, field: str) -> Any:
     if english:
         logger.warning("No German %s for %s %s", field, type(obj).__name__, obj.pk)
     return english
+
+
+def default_og_image() -> str:
+    """Share image for the active language. The German one has a German tagline."""
+    if is_german():
+        return settings.SITE_DEFAULT_OG_IMAGE_DE
+    return settings.SITE_DEFAULT_OG_IMAGE
 
 
 def _path_in(request: HttpRequest, code: str) -> str:

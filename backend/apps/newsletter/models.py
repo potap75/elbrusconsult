@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import secrets
 
+from core.i18n import RECORD_LANGUAGES
 from django.db import models
 
 
@@ -19,6 +20,12 @@ class Subscriber(models.Model):
         max_length=80,
         blank=True,
         help_text="Where the signup came from (e.g. footer, /newsletter/).",
+    )
+    language = models.CharField(
+        max_length=5,
+        choices=RECORD_LANGUAGES,
+        default="en",
+        help_text="Language the customer used. Emails to them use it too.",
     )
     ip_address = models.GenericIPAddressField(null=True, blank=True)
 

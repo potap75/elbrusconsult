@@ -1,0 +1,18 @@
+{% load i18n_extras %}{% autoescape off %}Guten Tag {{ booking.name }},
+
+Ihr Termin bei {{ site_name }} wurde verschoben: {{ booking.appointment_type|tr:"name" }}.
+
+Bisher: {{ old_when }}
+Neu:    {{ when }}
+        ({{ booking.appointment_type.duration_minutes }} Minuten)
+{% if booking.appointment_type.location_instructions %}Ort:    {{ booking.appointment_type|tr:"location_instructions" }}{% endif %}
+
+Die aktualisierte Kalendereinladung finden Sie im Anhang.
+
+Möchten Sie den Termin noch einmal ändern oder absagen? Nutzen Sie diesen persönlichen Link:
+{{ manage_url }}
+
+Freundliche Grüße
+{{ site_name }}
+{{ site_url }}
+{% endautoescape %}

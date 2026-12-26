@@ -4,7 +4,7 @@ from __future__ import annotations
 from django.conf import settings
 from django.http import HttpRequest
 
-from .i18n import language_context
+from .i18n import default_og_image, language_context
 from .schema import organization_schema, website_schema
 from .utils import phone_tel_uri
 
@@ -18,7 +18,7 @@ def site_context(request: HttpRequest) -> dict:
         "SITE_TAGLINE": settings.SITE_TAGLINE,
         "SITE_DOMAIN": settings.SITE_DOMAIN,
         "SITE_URL": settings.SITE_URL,
-        "SITE_DEFAULT_OG_IMAGE": settings.SITE_DEFAULT_OG_IMAGE,
+        "SITE_DEFAULT_OG_IMAGE": default_og_image(),
         "SITE_TWITTER_HANDLE": settings.SITE_TWITTER_HANDLE,
         "INFO_EMAIL": settings.INFO_EMAIL,
         "SITE_ADVISORY_PHONE": settings.SITE_ADVISORY_PHONE,

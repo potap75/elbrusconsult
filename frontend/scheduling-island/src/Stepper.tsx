@@ -1,12 +1,14 @@
+import { t } from "./i18n";
+
 type Props = {
   current: 1 | 2 | 3 | 4;
 };
 
 const STEPS = [
-  { n: 1, label: "Type" },
-  { n: 2, label: "Date" },
-  { n: 3, label: "Time" },
-  { n: 4, label: "Details" },
+  { n: 1, label: t.steps.type },
+  { n: 2, label: t.steps.date },
+  { n: 3, label: t.steps.time },
+  { n: 4, label: t.steps.details },
 ];
 
 export function Stepper({ current }: Props) {

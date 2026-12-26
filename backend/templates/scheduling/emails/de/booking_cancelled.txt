@@ -1,0 +1,15 @@
+{% load i18n_extras %}{% autoescape off %}Guten Tag {{ booking.name }},
+
+Ihr Termin bei {{ site_name }} wurde abgesagt: {{ booking.appointment_type|tr:"name" }}.
+
+Wann:  {{ when }}
+
+Falls das nicht beabsichtigt war, antworten Sie einfach auf diese E-Mail. Wir kümmern uns darum.
+
+Einen neuen Termin können Sie hier buchen:
+{{ schedule_url }}
+
+Freundliche Grüße
+{{ site_name }}
+{{ site_url }}
+{% endautoescape %}

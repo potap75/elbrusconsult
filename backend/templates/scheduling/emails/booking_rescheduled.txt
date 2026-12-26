@@ -1,12 +1,11 @@
-Hi {{ booking.name }},
+{% autoescape off %}Hi {{ booking.name }},
 
 Your {{ booking.appointment_type.name }} with {{ site_name }} has been
 rescheduled.
 
-Was:   {{ old_booking.start_at|date:"l, F j, Y" }} at {{ old_booking.start_at|date:"H:i" }} UTC
-Now:   {{ booking.start_at|date:"l, F j, Y" }} at {{ booking.start_at|date:"H:i" }} UTC
+Was:   {{ old_when }}
+Now:   {{ when }}
        ({{ booking.appointment_type.duration_minutes }} minutes)
-{% if booking.customer_timezone %}Your TZ: {{ booking.customer_timezone }}{% endif %}
 {% if booking.appointment_type.location_instructions %}Where: {{ booking.appointment_type.location_instructions }}{% endif %}
 
 We have attached an updated calendar invite.
@@ -17,3 +16,4 @@ Need to change or cancel again? Use this private link:
 Thanks,
 {{ site_name }}
 {{ site_url }}
+{% endautoescape %}

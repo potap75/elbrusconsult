@@ -46,6 +46,27 @@ class AppointmentTypeAdmin(admin.ModelAdmin):
     search_fields = ("name", "slug", "description")
     prepopulated_fields = {"slug": ("name",)}
     list_editable = ("order", "is_active")
+    fieldsets = (
+        (
+            None,
+            {
+                "fields": (
+                    "name",
+                    "slug",
+                    "duration_minutes",
+                    "buffer_after_minutes",
+                    "description",
+                    "location_instructions",
+                    "order",
+                    "is_active",
+                )
+            },
+        ),
+        (
+            "German",
+            {"fields": ("name_de", "description_de", "location_instructions_de")},
+        ),
+    )
 
 
 @admin.register(AvailabilityRule)
@@ -117,6 +138,7 @@ class BookingAdmin(admin.ModelAdmin):
                     "start_at",
                     "end_at",
                     "customer_timezone",
+                    "language",
                     "status",
                 )
             },

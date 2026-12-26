@@ -15,6 +15,9 @@ import uuid
 from django.db import models
 from django.urls import reverse
 from django.utils.text import slugify
+from django.utils.translation import gettext_lazy as _
+
+from core.i18n import RECORD_LANGUAGES
 
 
 class BookingInquiry(models.Model):
@@ -91,6 +94,11 @@ class AppointmentType(models.Model):
             "(e.g. 'We will send a Google Meet link').'"
         ),
     )
+    name_de = models.CharField("name (German)", max_length=120, blank=True)
+    description_de = models.TextField("description (German)", blank=True)
+    location_instructions_de = models.CharField(
+        "location instructions (German)", max_length=240, blank=True
+    )
     order = models.PositiveSmallIntegerField(default=100)
     is_active = models.BooleanField(default=True)
 
@@ -166,9 +174,9 @@ class Booking(models.Model):
     """A concrete confirmed (or pending/cancelled) booking on the calendar."""
 
     class Status(models.TextChoices):
-        PENDING = "pending", "Pending"
-        CONFIRMED = "confirmed", "Confirmed"
-        CANCELLED = "cancelled", "Cancelled"
+        PENDING = "pending", _("Pending")
+        CONFIRMED = "confirmed", _("Confirmed")
+        CANCELLED = "cancelled", _("Cancelled")
 
     appointment_type = models.ForeignKey(
         AppointmentType,
@@ -196,6 +204,12 @@ class Booking(models.Model):
         max_length=80,
         blank=True,
         help_text="IANA tz the customer booked in (e.g. America/New_York).",
+    )
+    language = models.CharField(
+        max_length=5,
+        choices=RECORD_LANGUAGES,
+        default="en",
+        help_text="Language the customer used. Emails to them use it too.",
     )
 
     status = models.CharField(

@@ -1,6 +1,6 @@
 """German text for services and blog content.
 
-Loaded by ``seed`` and by the ``load_german_content`` migrations. Only blank
+Loaded by ``seed`` and by the German content migrations. Only blank
 German fields are filled, so edits made in the admin area are never overwritten.
 """
 from __future__ import annotations
@@ -233,6 +233,29 @@ SERVICES: dict[str, dict[str, str]] = {
     },
 }
 
+APPOINTMENT_TYPES: dict[str, dict[str, str]] = {
+    "discovery-call": {
+        "name_de": "Erstgespräch",
+        "description_de": (
+            "Ein kostenloses Gespräch von 30 Minuten: Wir klären Ihren Bedarf und ob "
+            "wir zusammenpassen. Keine Vorbereitung nötig."
+        ),
+        "location_instructions_de": (
+            "Sie erhalten einen Link zu Google Meet per E-Mail."
+        ),
+    },
+    "deep-dive-consultation": {
+        "name_de": "Vertiefende Beratung",
+        "description_de": (
+            "Eine Arbeitssitzung von 60 Minuten zu einem bestehenden Thema: "
+            "Architekturprüfung, Nachbesprechung eines Vorfalls oder Planung."
+        ),
+        "location_instructions_de": (
+            "Sie erhalten einen Link zu Google Meet per E-Mail."
+        ),
+    },
+}
+
 CATEGORIES: dict[str, dict[str, str]] = {
     "cloud-security": {
         "name_de": "Cloud-Sicherheit",
@@ -288,6 +311,10 @@ def _fill(model: Any, lookup: str, content: dict[str, dict[str, str]]) -> None:
 
 def load_services(service_model: Any) -> None:
     _fill(service_model, "name", SERVICES)
+
+
+def load_appointment_types(appointment_type_model: Any) -> None:
+    _fill(appointment_type_model, "slug", APPOINTMENT_TYPES)
 
 
 def load_blog(category_model: Any, post_model: Any) -> None:

@@ -10,9 +10,12 @@ from pathlib import Path
 import polib
 import pytest
 from blog.models import Category, Post
+from contact.models import ContactMessage
 from django.apps import apps as django_apps
 from django.conf import settings
+from django.core import mail
 from django.test import Client
+from newsletter.models import Subscriber
 from pages.models import Service
 
 from core import german_content
@@ -204,7 +207,7 @@ def test_every_translatable_string_has_german(seeded_db):
             if (
                 isinstance(node, ast.Call)
                 and isinstance(node.func, ast.Name)
-                and node.func.id in ("_", "gettext", "gettext_lazy")
+                and node.func.id in ("_", "gettext", "gettext_lazy", "gettext_noop")
                 and isinstance(node.args[0], ast.Constant)
                 and node.args[0].value not in known
             ):
@@ -217,3 +220,23 @@ def test_dates_are_written_out(seeded_db):
     for path in ("/blog/", "/blog/cloud-baseline-matters-more/"):
         assert "January 9, 2026" in _get(path)[1]
         assert "9. Jänner 2026" in _get(f"/de{path}")[1]
+
+
+def test_forms_store_the_language(db):
+    contact = {"name": "Eva", "email": "eva@example.com", "message": "Hallo zusammen"}
+    Client().post("/de/contact/", contact)
+    Client().post("/contact/", contact)
+    languages = ContactMessage.objects.order_by("id").values_list("language", flat=True)
+    assert list(languages) == ["de", "en"]
+    assert "Language: German" in mail.outbox[0].body
+
+    mail.outbox.clear()
+    Client().post("/de/newsletter/", {"email": "eva@example.com"})
+    assert Subscriber.objects.get().language == "de"
+    assert "Bestätigen Sie" in mail.outbox[0].subject
+    assert "/de/newsletter/confirm/" in mail.outbox[0].body
+
+
+def test_german_share_image(seeded_db):
+    assert "og-default-de.png" in _get("/de/")[1]
+    assert "og-default.png" in _get("/")[1]
