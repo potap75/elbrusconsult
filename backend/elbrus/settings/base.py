@@ -295,9 +295,10 @@ AXES_IPWARE_META_PRECEDENCE_ORDER = ["HTTP_X_FORWARDED_FOR", "REMOTE_ADDR"]
 LANGUAGE_CODE = "en"
 LANGUAGES = [("en", "English"), ("de", "Deutsch")]
 LOCALE_PATHS = [BACKEND_DIR / "locale"]
-# While False, /de/ works for review but is noindexed and nothing links to it:
-# no switcher on English pages, no hreflang, no sitemap entries.
-GERMAN_SITE_LIVE = env.bool("GERMAN_SITE_LIVE", default=False)
+# Public since the owner approved it on 2026-12-26. False hides it again: /de/
+# still works but is noindexed and nothing links to it (no switcher on English
+# pages, no hreflang, no sitemap entries).
+GERMAN_SITE_LIVE = env.bool("GERMAN_SITE_LIVE", default=True)
 TIME_ZONE = "UTC"
 USE_I18N = True
 USE_TZ = True
