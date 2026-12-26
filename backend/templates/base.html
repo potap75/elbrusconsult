@@ -1,5 +1,5 @@
-{% load static %}{% load seo_tags %}<!DOCTYPE html>
-<html lang="en">
+{% load i18n %}{% load static %}{% load seo_tags %}<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -37,7 +37,7 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
   {% include "partials/_analytics_body.html" %}
 
-  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:rounded focus:shadow">Skip to main content</a>
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:px-3 focus:py-2 focus:rounded focus:shadow">{% translate "Skip to main content" %}</a>
 
   {% include "partials/_nav.html" %}
 

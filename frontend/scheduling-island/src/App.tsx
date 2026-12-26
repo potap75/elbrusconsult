@@ -16,10 +16,11 @@ import { StepCalendar } from "./StepCalendar";
 import { StepTimes } from "./StepTimes";
 import { StepDetails } from "./StepDetails";
 import { StepDone } from "./StepDone";
+import { t } from "./i18n";
 import { Stepper } from "./Stepper";
 import type { AppointmentType, BookingFormState, IslandProps, Service } from "./types";
 import { emptyForm } from "./types";
-import { endOfMonth, startOfMonth } from "date-fns";
+import { addDays, endOfMonth, startOfMonth } from "date-fns";
 import { toZonedTime } from "date-fns-tz";
 
 type Step = 1 | 2 | 3 | 4 | 5;
@@ -64,7 +65,7 @@ export function App(props: IslandProps) {
         setServices(svcs);
       })
       .catch(() => {
-        if (!cancelled) setBootstrapError("We couldn't load the booking calendar. Please refresh or use the contact form.");
+        if (!cancelled) setBootstrapError(t.loadError);
       });
     return () => {
       cancelled = true;
@@ -97,7 +98,7 @@ export function App(props: IslandProps) {
     if (props.rescheduleToken && appointmentTypes.length > 0 && !appointmentType) {
       lookupBooking(props.bookingLookupUrl, props.rescheduleToken).then((b) => {
         if (!b) return;
-        const match = appointmentTypes.find((t) => t.slug === b.appointment_type);
+        const match = appointmentTypes.find((type) => type.slug === b.appointment_type);
         if (match) setAppointmentType(match);
       });
     }
@@ -105,7 +106,12 @@ export function App(props: IslandProps) {
 
   const monthBounds = useMemo(() => {
     const localAnchor = toZonedTime(monthAnchor, timezone);
-    return { from: ymd(startOfMonth(localAnchor)), to: ymd(endOfMonth(localAnchor)) };
+    // The API reads these as company-time days, so ask for one day either side
+    // to cover the ones that fall into this month in the visitor's time zone.
+    return {
+      from: ymd(addDays(startOfMonth(localAnchor), -1)),
+      to: ymd(addDays(endOfMonth(localAnchor), 1)),
+    };
   }, [monthAnchor, timezone]);
 
   useEffect(() => {
@@ -138,8 +144,8 @@ export function App(props: IslandProps) {
     };
   }, [appointmentType, props.slotsUrl, props.rescheduleToken, monthBounds.from, monthBounds.to, timezone]);
 
-  const handlePickType = useCallback((t: AppointmentType) => {
-    setAppointmentType(t);
+  const handlePickType = useCallback((type: AppointmentType) => {
+    setAppointmentType(type);
     setSelectedDayKey(null);
     setSelectedSlot(null);
     setSlotsByDay({});
@@ -189,7 +195,7 @@ export function App(props: IslandProps) {
       return;
     }
     if (response.status === 409) {
-      setError(response.data.message ?? "That time was just booked. Please pick another.");
+      setError(response.data.message ?? t.slotTaken);
       setSelectedSlot(null);
       setStep(3);
       return;
@@ -199,8 +205,8 @@ export function App(props: IslandProps) {
     }
     setError(
       response.data.error === "validation_error"
-        ? "Please double-check the highlighted fields."
-        : response.data.message ?? "Something went wrong. Please try again.",
+        ? t.checkFields
+        : response.data.message ?? t.genericError,
     );
   }, [
     appointmentType,
@@ -241,7 +247,7 @@ export function App(props: IslandProps) {
 
       {isReschedule && (
         <div className="mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          You're rescheduling an existing booking. Pick a new time below.
+          {t.rescheduleNotice}
         </div>
       )}
 
@@ -255,7 +261,7 @@ export function App(props: IslandProps) {
 
       {step === 2 && appointmentType && (
         <>
-          <BackButton onClick={() => setStep(1)} label="Change appointment type" />
+          <BackButton onClick={() => setStep(1)} label={t.changeType} />
           <StepCalendar
             timezone={timezone}
             selectedDayKey={selectedDayKey}
@@ -270,7 +276,7 @@ export function App(props: IslandProps) {
 
       {step === 3 && appointmentType && selectedDayKey && (
         <>
-          <BackButton onClick={() => setStep(2)} label="Change date" />
+          <BackButton onClick={() => setStep(2)} label={t.changeDate} />
           <StepTimes
             dayKey={selectedDayKey}
             slots={slotsForSelected}
@@ -284,7 +290,7 @@ export function App(props: IslandProps) {
 
       {step === 4 && appointmentType && selectedSlot && (
         <>
-          <BackButton onClick={() => setStep(3)} label="Change time" />
+          <BackButton onClick={() => setStep(3)} label={t.changeTime} />
           <StepDetails
             appointmentType={appointmentType}
             slot={selectedSlot}

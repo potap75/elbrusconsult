@@ -1,0 +1,17 @@
+{% load i18n_extras %}{% autoescape off %}Guten Tag {{ booking.name }},
+
+Ihr Termin bei {{ site_name }} ist bestätigt: {{ booking.appointment_type|tr:"name" }}.
+
+Wann:  {{ when }}
+       ({{ booking.appointment_type.duration_minutes }} Minuten)
+{% if booking.appointment_type.location_instructions %}Ort:   {{ booking.appointment_type|tr:"location_instructions" }}{% endif %}
+
+Das Gespräch findet auf Englisch statt. Die Kalendereinladung (.ics) finden Sie im Anhang.
+
+Möchten Sie den Termin ändern oder absagen? Nutzen Sie diesen persönlichen Link:
+{{ manage_url }}
+
+Freundliche Grüße
+{{ site_name }}
+{{ site_url }}
+{% endautoescape %}

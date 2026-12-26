@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from django.http import HttpRequest, HttpResponse, JsonResponse
 from django.shortcuts import render
+from django.utils.translation import gettext
 
 
 def ratelimited(request: HttpRequest, exception: Exception | None = None) -> HttpResponse:
@@ -16,13 +17,15 @@ def ratelimited(request: HttpRequest, exception: Exception | None = None) -> Htt
     wants_json = (
         request.headers.get("X-Requested-With") == "XMLHttpRequest"
         or "application/json" in request.headers.get("Accept", "")
-        or request.path.startswith("/schedule/api/")
+        or "/schedule/api/" in request.path
     )
     if wants_json:
         return JsonResponse(
             {
                 "error": "rate_limited",
-                "message": "Too many requests. Please slow down and try again later.",
+                "message": gettext(
+                    "Too many requests. Please slow down and try again later."
+                ),
             },
             status=429,
         )
@@ -30,7 +33,7 @@ def ratelimited(request: HttpRequest, exception: Exception | None = None) -> Htt
         request,
         "core/ratelimited.html",
         {
-            "seo_title": "Too many requests",
+            "seo_title": gettext("Too many requests"),
             "seo_robots": "noindex,nofollow",
         },
         status=429,

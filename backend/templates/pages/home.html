@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n i18n_extras %}
 {% load static icons %}
 
 {% block content %}
@@ -18,21 +19,21 @@
       <div>
         <p class="text-aurora-300 text-sm font-semibold uppercase tracking-[0.2em]">{{ SITE_NAME }}</p>
         <h1 class="mt-3 font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
-          Cloud engineering &amp; cybersecurity, delivered with <span class="bg-gradient-to-r from-aurora-300 via-aurora-400 to-aurora-500 bg-clip-text text-transparent">peak precision</span>.
+          {% translate "Cloud engineering &amp; cybersecurity, delivered with" %} <span class="bg-gradient-to-r from-aurora-300 via-aurora-400 to-aurora-500 bg-clip-text text-transparent">{% translate "peak precision" %}</span>.
         </h1>
         <p class="mt-6 max-w-2xl text-lg text-summit-100">
-          We find your security gaps, put the right controls in place, and test that
+          {% blocktranslate trimmed %}We find your security gaps, put the right controls in place, and test that
           they hold. Two decades of experience across financial services,
-          healthcare, manufacturing, and communications.
+          healthcare, manufacturing, and communications.{% endblocktranslate %}
         </p>
         <div class="mt-10 flex flex-wrap gap-4">
           <a href="{% url 'schedule' %}"
              class="inline-flex items-center rounded-md bg-white px-5 py-3 text-summit-800 font-semibold shadow hover:bg-slate-100">
-            Schedule an evaluation
+            {% translate "Schedule an evaluation" %}
           </a>
           <a href="{% url 'services-list' %}"
              class="inline-flex items-center rounded-md border border-white/30 px-5 py-3 font-semibold hover:bg-white/10">
-            Explore services
+            {% translate "Explore services" %}
           </a>
           {% include "partials/_advisory_phone.html" with variant="hero" %}
         </div>
@@ -50,13 +51,13 @@
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
       <header class="max-w-2xl" data-reveal="card">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Start here</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Start here" %}</p>
         <h2 class="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
-          Risk, controls, and testing
+          {% translate "Risk, controls, and testing" %}
         </h2>
         <p class="mt-4 text-slate-600 text-lg leading-relaxed">
-          Find the gaps, close them, and check that the fixes work. Take all three as one
-          program, or start with the one you need now.
+          {% blocktranslate trimmed %}Find the gaps, close them, and check that the fixes work. Take all three as one
+          program, or start with the one you need now.{% endblocktranslate %}
         </p>
       </header>
 
@@ -69,15 +70,15 @@
             <h3 class="font-display text-2xl font-semibold tracking-tight text-slate-900">
               <a href="{{ service.get_absolute_url }}"
                  class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-summit-700 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-summit-500 focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-white">
-                {{ service.name }}
+                {{ service|tr:"name" }}
               </a>
             </h3>
-            <p class="text-sm text-aurora-700 font-medium">{{ service.tagline }}</p>
-            <p class="leading-relaxed text-slate-600">{{ service.summary }}</p>
+            <p class="text-sm text-aurora-700 font-medium">{{ service|tr:"tagline" }}</p>
+            <p class="leading-relaxed text-slate-600">{{ service|tr:"summary" }}</p>
             <span class="card-glass-glow" aria-hidden="true"></span>
           </li>
         {% empty %}
-          <li class="text-slate-600">Service catalog coming soon.</li>
+          <li class="text-slate-600">{% translate "Service catalog coming soon." %}</li>
         {% endfor %}
       </ul>
 
@@ -86,17 +87,17 @@
                data-reveal="card">
           {% include "partials/_service_icon_tile.html" with icon=cloudstart.icon %}
           <div class="flex-1">
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Moving to Azure?</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Moving to Azure?" %}</p>
             <h3 class="mt-2 font-display text-2xl font-semibold tracking-tight text-slate-900">
               <a href="{{ cloudstart.get_absolute_url }}"
                  class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-summit-700 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-summit-500 focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-white">
-                {{ cloudstart.name }}
+                {{ cloudstart|tr:"name" }}
               </a>
             </h3>
-            <p class="mt-2 leading-relaxed text-slate-600">{{ cloudstart.summary }}</p>
+            <p class="mt-2 leading-relaxed text-slate-600">{{ cloudstart|tr:"summary" }}</p>
           </div>
           <p class="inline-flex items-center gap-1.5 text-sm font-semibold text-summit-700">
-            See plans and pricing
+            {% translate "See plans and pricing" %}
             {% heroicon "arrow-right" class="h-4 w-4" %}
           </p>
           <span class="card-glass-glow" aria-hidden="true"></span>
@@ -106,7 +107,7 @@
       {% if other_services %}
         <h2 class="mt-20 font-display text-2xl font-semibold tracking-tight text-slate-900"
             data-reveal="card">
-          More ways we can help
+          {% translate "More ways we can help" %}
         </h2>
         <ul class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {% for service in other_services %}
@@ -117,10 +118,10 @@
               <h3 class="font-display text-lg font-semibold tracking-tight text-slate-900">
                 <a href="{{ service.get_absolute_url }}"
                    class="after:absolute after:inset-0 after:rounded-2xl after:content-[''] group-hover:text-summit-700 focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-summit-500 focus-visible:after:ring-offset-2 focus-visible:after:ring-offset-white">
-                  {{ service.name }}
+                  {{ service|tr:"name" }}
                 </a>
               </h3>
-              <p class="text-sm leading-relaxed text-slate-600">{{ service.tagline }}</p>
+              <p class="text-sm leading-relaxed text-slate-600">{{ service|tr:"tagline" }}</p>
               <span class="card-glass-glow" aria-hidden="true"></span>
             </li>
           {% endfor %}
@@ -134,14 +135,14 @@
 
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 lg:py-24 grid lg:grid-cols-2 gap-12 items-start">
       <div data-reveal="card">
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Why Elbrus Cloud</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Why Elbrus Cloud" %}</p>
         <h2 class="mt-3 font-display text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900">
-          Senior expertise, framework rigor, pragmatic delivery
+          {% translate "Senior expertise, framework rigor, pragmatic delivery" %}
         </h2>
         <p class="mt-4 text-slate-700 leading-relaxed">
-          Cybersecurity has never been more important. We bring the rigor of established
+          {% blocktranslate trimmed %}Cybersecurity has never been more important. We bring the rigor of established
           frameworks (NIST, CIS, ISO 27001) and the pragmatism of seasoned architects who
-          have built and defended systems at scale.
+          have built and defended systems at scale.{% endblocktranslate %}
         </p>
         <ul class="mt-8 space-y-4 text-slate-700">
           {% for value_prop in value_props %}
@@ -154,19 +155,19 @@
           {% empty %}
             <li class="flex items-start gap-3" data-reveal="card" data-reveal-stagger="1">
               <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">{% heroicon "check" class="h-4 w-4" %}</span>
-              <span>Senior consultants only &mdash; no junior bench billing.</span>
+              <span>{% translate "Senior consultants only &mdash; no junior bench billing." %}</span>
             </li>
             <li class="flex items-start gap-3" data-reveal="card" data-reveal-stagger="2">
               <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">{% heroicon "check" class="h-4 w-4" %}</span>
-              <span>Cloud-native architecture (AWS, Azure, GCP) and hybrid environments.</span>
+              <span>{% translate "Cloud-native architecture (AWS, Azure, GCP) and hybrid environments." %}</span>
             </li>
             <li class="flex items-start gap-3" data-reveal="card" data-reveal-stagger="3">
               <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">{% heroicon "check" class="h-4 w-4" %}</span>
-              <span>Clear, prioritized remediation plans &mdash; not just findings.</span>
+              <span>{% translate "Clear, prioritized remediation plans &mdash; not just findings." %}</span>
             </li>
             <li class="flex items-start gap-3" data-reveal="card" data-reveal-stagger="4">
               <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">{% heroicon "check" class="h-4 w-4" %}</span>
-              <span>Knowledge transfer baked into every engagement.</span>
+              <span>{% translate "Knowledge transfer baked into every engagement." %}</span>
             </li>
           {% endfor %}
         </ul>
@@ -174,24 +175,24 @@
 
       <aside class="card-glass relative flex flex-col gap-4 p-8 lg:p-10" data-reveal="card" data-reveal-stagger="2">
         {% include "partials/_service_icon_tile.html" with icon="sparkles" %}
-        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Ready to start?</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Ready to start?" %}</p>
         <h3 class="font-display text-2xl font-semibold tracking-tight text-slate-900">
-          Get an evaluation of your security posture.
+          {% translate "Get an evaluation of your security posture." %}
         </h3>
         <p class="text-slate-600 leading-relaxed">
-          Tell us about your environment and we&rsquo;ll recommend the right starting point &mdash;
-          no obligation, no junior handoff.
+          {% blocktranslate trimmed %}Tell us about your environment and we&rsquo;ll recommend the right starting point &mdash;
+          no obligation, no junior handoff.{% endblocktranslate %}
         </p>
         {% include "partials/_advisory_phone.html" with variant="stack" %}
         <div class="mt-2 flex flex-wrap gap-3">
           <a href="{% url 'contact' %}"
              class="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-summit-700 via-summit-600 to-aurora-700 px-4 py-2 text-white font-semibold shadow-sm transition hover:shadow-[0_8px_24px_-12px_rgba(0,217,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
-            Contact us
+            {% translate "Contact us" %}
             {% heroicon "arrow-right" class="h-4 w-4" %}
           </a>
           <a href="{% url 'schedule' %}"
              class="inline-flex items-center rounded-md border border-slate-300 bg-white/60 px-4 py-2 text-slate-700 font-medium hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-summit-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
-            Schedule a call
+            {% translate "Schedule a call" %}
           </a>
         </div>
         <span class="card-glass-glow" aria-hidden="true"></span>

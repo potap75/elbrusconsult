@@ -6,14 +6,14 @@
     <p>
       Your <strong>{{ booking.appointment_type.name }}</strong> with
       {{ site_name }} on
-      {{ booking.start_at|date:"l, F j, Y" }} at {{ booking.start_at|date:"H:i" }} UTC
+      {{ when }}
       has been cancelled.
     </p>
     <p>
       If this wasn't expected, just reply to this email and we'll sort it out.
     </p>
     <p>
-      To book a new time, <a href="{{ site_url }}/schedule/">visit the booking page</a>.
+      To book a new time, <a href="{{ schedule_url }}">visit the booking page</a>.
     </p>
     <p style="color: #64748b; font-size: 13px; margin-top: 32px;">
       {{ site_name }} &middot; <a href="{{ site_url }}">{{ site_url }}</a>

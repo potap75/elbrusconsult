@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load icons seo_tags %}
 
 {% block extra_head %}
@@ -6,13 +7,17 @@
 {% endblock %}
 
 {% block content %}
-  {% include "partials/_page_hero.html" with hero_eyebrow="Contact" hero_heading="Let's work together." hero_lead="Tell us a bit about your environment and goals. We'll respond with concrete next steps, typically within one business day." %}
+  {% include "partials/_page_hero.html" with hero_eyebrow=_("Contact") hero_heading=_("Let's work together.") hero_lead=_("Tell us a bit about your environment and goals. We'll respond with concrete next steps, typically within one business day.") %}
 
   <section class="relative isolate overflow-hidden bg-slate-50">
     <div class="topographic-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
       {% include "partials/_advisory_phone.html" with variant="card" %}
+
+      {% if LANGUAGE_CODE == "de" %}
+        <p class="mb-8 text-sm leading-relaxed text-slate-600" data-reveal="card">Schreiben Sie uns gern auf Deutsch. Gespräche führen wir auf Englisch.</p>
+      {% endif %}
 
       {% if messages %}
         <div class="mb-8 space-y-2" data-reveal="card">
@@ -36,35 +41,35 @@
         <div class="md:col-span-2 flex items-center gap-3">
           {% include "partials/_service_icon_tile.html" with icon="envelope" %}
           <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Send a message</p>
-            <p class="font-display text-lg font-semibold tracking-tight text-slate-900">We read every note personally.</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Send a message" %}</p>
+            <p class="font-display text-lg font-semibold tracking-tight text-slate-900">{% translate "We read every note personally." %}</p>
           </div>
         </div>
 
         <div class="md:col-span-1">
-          <label class="block text-sm font-medium text-slate-700" for="{{ form.name.id_for_label }}">Name</label>
+          <label class="block text-sm font-medium text-slate-700" for="{{ form.name.id_for_label }}">{% translate "Name" %}</label>
           {{ form.name }}
           {% if form.name.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.name.errors|join:", " }}</p>{% endif %}
         </div>
 
         <div class="md:col-span-1">
-          <label class="block text-sm font-medium text-slate-700" for="{{ form.email.id_for_label }}">Email</label>
+          <label class="block text-sm font-medium text-slate-700" for="{{ form.email.id_for_label }}">{% translate "Email" %}</label>
           {{ form.email }}
           {% if form.email.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.email.errors|join:", " }}</p>{% endif %}
         </div>
 
         <div class="md:col-span-1">
-          <label class="block text-sm font-medium text-slate-700" for="{{ form.company.id_for_label }}">Company</label>
+          <label class="block text-sm font-medium text-slate-700" for="{{ form.company.id_for_label }}">{% translate "Company" %}</label>
           {{ form.company }}
         </div>
 
         <div class="md:col-span-1">
-          <label class="block text-sm font-medium text-slate-700" for="{{ form.subject.id_for_label }}">Subject</label>
+          <label class="block text-sm font-medium text-slate-700" for="{{ form.subject.id_for_label }}">{% translate "Subject" %}</label>
           {{ form.subject }}
         </div>
 
         <div class="md:col-span-2">
-          <label class="block text-sm font-medium text-slate-700" for="{{ form.message.id_for_label }}">Message</label>
+          <label class="block text-sm font-medium text-slate-700" for="{{ form.message.id_for_label }}">{% translate "Message" %}</label>
           {{ form.message }}
           {% if form.message.errors %}<p class="mt-1 text-sm text-rose-600">{{ form.message.errors|join:", " }}</p>{% endif %}
         </div>
@@ -76,10 +81,10 @@
         </div>
 
         <div class="md:col-span-2 flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs text-slate-500">We never share your data.</p>
+          <p class="text-xs text-slate-500">{% translate "We never share your data." %}</p>
           <button type="submit"
                   class="inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-summit-700 via-summit-600 to-aurora-700 px-5 py-3 text-white font-semibold shadow-sm transition hover:shadow-[0_8px_24px_-12px_rgba(0,217,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white">
-            Send message
+            {% translate "Send message" %}
             {% heroicon "paper-airplane" class="h-4 w-4" %}
           </button>
         </div>

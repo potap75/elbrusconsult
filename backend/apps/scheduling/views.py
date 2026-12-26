@@ -30,10 +30,13 @@ from django.urls import reverse
 from django.utils import timezone as djtz
 from django.views.decorators.csrf import csrf_protect
 from django.views.decorators.http import require_GET, require_POST
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
 from django.views.generic import TemplateView
 from django_ratelimit.decorators import ratelimit
 
 from core.attribution import get_attribution_snapshot
+from core.i18n import current_language, tr
 from core.net import get_client_ip
 from core.schema import breadcrumb_schema
 from core.seo import SeoMixin
@@ -41,7 +44,7 @@ from pages.models import Service
 
 from .forms import BookingInquiryForm
 from .models import AppointmentType, Booking
-from .services.email import send_cancellation, send_confirmation, send_reschedule
+from .services.email import format_when, send_cancellation, send_confirmation, send_reschedule
 from .services.slots import generate_slots, slot_is_available
 
 logger = logging.getLogger(__name__)
@@ -53,16 +56,16 @@ class ScheduleView(SeoMixin, TemplateView):
     """Server-rendered page that hosts the React booking island."""
 
     template_name = "scheduling/index.html"
-    seo_title = "Book a consultation"
-    seo_description = (
+    seo_title = _("Book a consultation")
+    seo_description = _(
         "Pick a time that works for you and book a video consultation with a "
         "senior Elbrus Cloud consultant."
     )
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Schedule", "url": "/schedule/"},
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("Schedule"), "url": reverse("schedule")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -95,7 +98,7 @@ class ScheduleView(SeoMixin, TemplateView):
 def services_api(request: HttpRequest) -> JsonResponse:
     """Return published services so the React island can render a picker."""
     data = [
-        {"id": s.id, "name": s.name, "slug": s.slug, "tagline": s.tagline}
+        {"id": s.id, "name": tr(s, "name"), "slug": s.slug, "tagline": tr(s, "tagline")}
         for s in Service.objects.filter(is_published=True)
     ]
     return JsonResponse({"services": data})
@@ -164,10 +167,10 @@ def appointment_types_api(request: HttpRequest) -> JsonResponse:
             "appointment_types": [
                 {
                     "slug": t.slug,
-                    "name": t.name,
+                    "name": tr(t, "name"),
                     "duration_minutes": t.duration_minutes,
-                    "description": t.description,
-                    "location_instructions": t.location_instructions,
+                    "description": tr(t, "description"),
+                    "location_instructions": tr(t, "location_instructions"),
                 }
                 for t in types
             ]
@@ -264,13 +267,13 @@ def bookings_api(request: HttpRequest) -> HttpResponse:
 
     type_slug = (payload.get("appointment_type") or "").strip()
     if not type_slug:
-        fields["appointment_type"] = ["This field is required."]
+        fields["appointment_type"] = [gettext("This field is required.")]
     name = (payload.get("name") or "").strip()
     if not name:
-        fields["name"] = ["This field is required."]
+        fields["name"] = [gettext("This field is required.")]
     email = (payload.get("email") or "").strip()
     if not email or "@" not in email:
-        fields["email"] = ["Enter a valid email address."]
+        fields["email"] = [gettext("Enter a valid email address.")]
 
     start_at = _parse_iso_utc(payload.get("start_at"))
     if start_at is None:
@@ -317,7 +320,10 @@ def bookings_api(request: HttpRequest) -> HttpResponse:
         exclude_booking_id=original_booking.id if original_booking else None,
     ):
         return JsonResponse(
-            {"error": "slot_unavailable", "message": "That time is no longer available."},
+            {
+                "error": "slot_unavailable",
+                "message": gettext("That time is no longer available."),
+            },
             status=409,
         )
 
@@ -337,7 +343,9 @@ def bookings_api(request: HttpRequest) -> HttpResponse:
                 return JsonResponse(
                     {
                         "error": "slot_unavailable",
-                        "message": "That time was just booked. Please pick another.",
+                        "message": gettext(
+                            "That time was just booked. Please pick another."
+                        ),
                     },
                     status=409,
                 )
@@ -366,12 +374,15 @@ def bookings_api(request: HttpRequest) -> HttpResponse:
                 ip_address=get_client_ip(request),
                 user_agent=request.META.get("HTTP_USER_AGENT", "")[:500],
                 attribution=get_attribution_snapshot(request),
+                language=current_language(),
             )
     except IntegrityError:
         return JsonResponse(
             {
                 "error": "slot_unavailable",
-                "message": "That time was just booked. Please pick another.",
+                "message": gettext(
+                            "That time was just booked. Please pick another."
+                        ),
             },
             status=409,
         )
@@ -417,7 +428,7 @@ def booking_lookup_api(request: HttpRequest) -> JsonResponse:
                 "manage_token": str(booking.manage_token),
                 "status": booking.status,
                 "appointment_type": booking.appointment_type.slug,
-                "appointment_type_name": booking.appointment_type.name,
+                "appointment_type_name": tr(booking.appointment_type, "name"),
                 "duration_minutes": booking.appointment_type.duration_minutes,
                 "name": booking.name,
                 "email": booking.email,
@@ -448,9 +459,10 @@ def manage_booking(request: HttpRequest, token: UUID) -> HttpResponse:
         "scheduling/manage.html",
         {
             "booking": booking,
+            "when": format_when(booking.start_at, booking.customer_timezone),
             "can_modify": booking.is_active and booking.start_at > djtz.now(),
-            "seo_title": "Manage your booking",
-            "seo_description": "Manage or cancel your scheduled consultation.",
+            "seo_title": gettext("Manage your booking"),
+            "seo_description": gettext("Manage or cancel your scheduled consultation."),
             "seo_robots": "noindex,nofollow",
         },
     )

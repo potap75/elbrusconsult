@@ -1,0 +1,866 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: elbruscloud\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, python-format
+msgid ""
+"%(SITE_NAME)s is a boutique firm of cloud and cybersecurity consultants. Our team "
+"evaluates your risk of a breach and designs optimal controls tailored to your needs."
+msgstr ""
+"%(SITE_NAME)s ist ein kleines, spezialisiertes Beratungsunternehmen für Cloud und "
+"Cybersicherheit. Unser Team bewertet Ihr Risiko für einen Sicherheitsvorfall und "
+"entwickelt Maßnahmen, die auf Ihren Bedarf zugeschnitten sind."
+
+#, python-format
+msgid ""
+"%(email)s will no longer receive newsletters from us. Sorry to see you go — you're "
+"welcome back any time."
+msgstr ""
+"%(email)s erhält keinen Newsletter mehr von uns. Schade, dass Sie gehen – Sie sind "
+"jederzeit wieder willkommen."
+
+#, python-format
+msgid "%(type)s with %(site)s."
+msgstr "%(type)s mit %(site)s. Das Gespräch findet auf Englisch statt."
+
+msgid "30-min discovery calls land instantly on your calendar."
+msgstr "Erstgespräche von 30 Minuten stehen sofort in Ihrem Kalender."
+
+msgid "429 — slow down"
+msgstr "429 – zu viele Anfragen"
+
+msgid "<strong>Assess.</strong> We start with a clear-eyed look at your current state."
+msgstr ""
+"<strong>Bewerten.</strong> Wir beginnen mit einem nüchternen Blick auf den Ist-"
+"Zustand."
+
+msgid ""
+"<strong>Design.</strong> We translate findings into prioritized, realistic remediation"
+" plans."
+msgstr ""
+"<strong>Planen.</strong> Aus den Ergebnissen entstehen realistische Maßnahmenpläne mit"
+" klaren Prioritäten."
+
+msgid "<strong>Implement.</strong> We work alongside your team &mdash; not in a vacuum."
+msgstr ""
+"<strong>Umsetzen.</strong> Wir arbeiten gemeinsam mit Ihrem Team &ndash; nicht im "
+"Alleingang."
+
+msgid ""
+"<strong>Transfer.</strong> We leave you with documented operating procedures and "
+"trained staff."
+msgstr ""
+"<strong>Übergeben.</strong> Sie erhalten dokumentierte Betriebsabläufe und geschulte "
+"Mitarbeitende."
+
+msgid ""
+"A 30-minute discovery call is enough to map your environment to a sensible starting "
+"point. No deck, no sales engineer &mdash; just a senior consultant."
+msgstr ""
+"Ein Erstgespräch von 30 Minuten genügt, um für Ihre Umgebung einen sinnvollen Einstieg"
+" zu finden. Keine Präsentation, kein Vertrieb &ndash; nur ein Gespräch mit erfahrenen "
+"Fachleuten."
+
+msgid ""
+"A boutique consultancy focused on cloud architecture and cybersecurity. Over two "
+"decades of experience securing applications, networks, operations, and data."
+msgstr ""
+"Spezialisierte Beratung für Cloud-Architektur und Cybersicherheit. Über zwei "
+"Jahrzehnte Erfahrung mit dem Schutz von Anwendungen, Netzwerken und Daten."
+
+msgid ""
+"A boutique team of senior cloud and cybersecurity consultants. We evaluate your real "
+"risk and design controls that fit your environment — not someone else's playbook."
+msgstr ""
+"Ein kleines Team erfahrener Fachleute für Cloud und Cybersicherheit. Wir bewerten Ihr "
+"tatsächliches Risiko und entwickeln Maßnahmen, die zu Ihrer Umgebung passen – nicht "
+"nach dem Schema anderer."
+
+msgid ""
+"A consultant will reach out shortly. In the meantime, feel free to browse our work."
+msgstr ""
+"Wir melden uns in Kürze bei Ihnen. In der Zwischenzeit können Sie sich gern weiter "
+"umsehen."
+
+msgid "About"
+msgstr "Über uns"
+
+msgid "About Elbrus Cloud"
+msgstr "Über Elbrus Cloud"
+
+msgid "Accept all"
+msgstr "Alle akzeptieren"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "All rights reserved."
+msgstr "Alle Rechte vorbehalten."
+
+msgid "Almost there"
+msgstr "Fast geschafft"
+
+msgid ""
+"Already working with us? We also take on custom development for existing clients, such"
+" as internal tools, integrations, and automation."
+msgstr ""
+"Arbeiten Sie bereits mit uns? Für bestehende Kunden übernehmen wir auch individuelle "
+"Entwicklung, etwa interne Werkzeuge, Schnittstellen und Automatisierung."
+
+msgid "Appointment"
+msgstr "Termin"
+
+msgid "Back to home"
+msgstr "Zur Startseite"
+
+msgid "Blog"
+msgstr "Blog"
+
+msgid "Book a consultation"
+msgstr "Beratungsgespräch buchen"
+
+msgid ""
+"Book a free 30-minute consultation or drop us a note &mdash; a senior consultant will "
+"respond personally."
+msgstr ""
+"Buchen Sie ein kostenloses Gespräch von 30 Minuten oder schreiben Sie uns &ndash; Sie "
+"erhalten eine persönliche Antwort von erfahrenen Fachleuten."
+
+msgid "Booking cancelled"
+msgstr "Termin abgesagt"
+
+msgid "Breadcrumb"
+msgstr "Brotkrumennavigation"
+
+msgid "Call for advice"
+msgstr "Telefonisch beraten lassen"
+
+msgid ""
+"Call our cybersecurity advice line for immediate guidance on architecture, controls, "
+"or incident response."
+msgstr ""
+"Rufen Sie unsere Beratungshotline für Cybersicherheit an und erhalten Sie sofort Rat "
+"zu Architektur, Sicherheitsmaßnahmen oder Vorfällen."
+
+msgid "Cancel booking"
+msgstr "Termin absagen"
+
+msgid "Cancel this booking? This cannot be undone."
+msgstr "Möchten Sie diesen Termin absagen? Das kann nicht rückgängig gemacht werden."
+
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Check your inbox"
+msgstr "Sehen Sie in Ihr Postfach"
+
+msgid "Check your inbox."
+msgstr "Sehen Sie in Ihr Postfach."
+
+msgid "Clear, concise solutions to hard security problems."
+msgstr "Klare Lösungen für schwierige Sicherheitsprobleme."
+
+msgid "Clear, prioritized remediation plans &mdash; not just findings."
+msgstr "Klare Maßnahmenpläne mit Prioritäten &ndash; nicht nur Befunde."
+
+msgid "Cloud Architecture & Cybersecurity Consulting"
+msgstr "Beratung für Cloud-Architektur und Cybersicherheit"
+
+msgid "Cloud Engineering & Cybersecurity Excellence"
+msgstr "Cloud-Engineering und Cybersicherheit auf höchstem Niveau"
+
+msgid "Cloud engineering &amp; cybersecurity, delivered with"
+msgstr "Cloud-Engineering und Cybersicherheit,"
+
+msgid "Cloud-native architecture (AWS, Azure, GCP) and hybrid environments."
+msgstr "Cloud-native Architektur (AWS, Azure, GCP) und hybride Umgebungen."
+
+msgid "Company"
+msgstr "Unternehmen"
+
+msgid "Company (optional)"
+msgstr "Unternehmen (optional)"
+
+#, python-format
+msgid "Confirm your %(site)s newsletter subscription"
+msgstr "Bestätigen Sie Ihre Anmeldung zum Newsletter von %(site)s"
+
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+msgid "Consulting Services"
+msgstr "Beratungsleistungen"
+
+msgid "Consulting services"
+msgstr "Unsere Beratungsleistungen"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Contact us"
+msgstr "Kontakt aufnehmen"
+
+msgid "Cookie consent"
+msgstr "Cookie-Einwilligung"
+
+msgid "Cookie settings"
+msgstr "Cookie-Einstellungen"
+
+msgid "Customer notes:"
+msgstr "Ihre Anmerkungen:"
+
+msgid ""
+"Cybersecurity has never been more important. We bring the rigor of established "
+"frameworks (NIST, CIS, ISO 27001) and the pragmatism of seasoned architects who have "
+"built and defended systems at scale."
+msgstr ""
+"Cybersicherheit war noch nie so wichtig. Wir verbinden die Strenge etablierter "
+"Rahmenwerke (NIST, CIS, ISO 27001) mit dem Pragmatismus erfahrener Architektinnen und "
+"Architekten, die große Systeme aufgebaut und verteidigt haben."
+
+msgid ""
+"Cybersecurity protects digital systems from attacks while keeping business processes "
+"running. Done right, it&rsquo;s not a tax on the business &mdash; it&rsquo;s an "
+"enabler."
+msgstr ""
+"Cybersicherheit schützt digitale Systeme vor Angriffen und hält Geschäftsprozesse am "
+"Laufen. Richtig umgesetzt ist sie keine Last für das Unternehmen &ndash; sie macht "
+"vieles erst möglich."
+
+msgid "Decline"
+msgstr "Ablehnen"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+msgid "Enter a valid email address."
+msgstr "Bitte geben Sie eine gültige E-Mail-Adresse ein."
+
+msgid ""
+"Every engagement leaves your team with documented procedures, runbooks, and the "
+"confidence to operate them."
+msgstr ""
+"Nach jedem Projekt hat Ihr Team dokumentierte Abläufe, Handlungsanleitungen und die "
+"Sicherheit, damit zu arbeiten."
+
+msgid "Explore services"
+msgstr "Leistungen ansehen"
+
+msgid ""
+"Financial services, healthcare, pharmaceuticals, manufacturing, utilities, and "
+"communications. Our expertise spans ransomware, phishing, DDoS, cloud "
+"misconfigurations, malware, identity and access management, and more."
+msgstr ""
+"Finanzwesen, Gesundheitswesen, Pharma, Industrie, Versorgungsunternehmen und "
+"Telekommunikation. Unsere Erfahrung umfasst Ransomware, Phishing, DDoS, "
+"Fehlkonfigurationen in der Cloud, Schadsoftware, Identitäts- und Zugriffsverwaltung "
+"und mehr."
+
+msgid ""
+"Find the gaps, close them, and check that the fixes work. Take all three as one "
+"program, or start with the one you need now."
+msgstr ""
+"Lücken finden, schließen und prüfen, ob die Maßnahmen wirken. Nutzen Sie alle drei als"
+" ein Programm oder beginnen Sie mit dem, was Sie jetzt brauchen."
+
+msgid ""
+"Find your security gaps, put the right controls in place, and test that they hold. "
+"Risk, controls, and testing from senior consultants."
+msgstr ""
+"Sicherheitslücken finden, passende Maßnahmen umsetzen und prüfen, ob sie halten. "
+"Risikoanalyse, Maßnahmen und Tests von erfahrenen Fachleuten."
+
+msgid "Footer"
+msgstr "Fußzeile"
+
+msgid "Framework rigor"
+msgstr "Anerkannte Standards"
+
+msgid "Free, no obligation &mdash; we only book real engagements that fit."
+msgstr ""
+"Kostenlos und unverbindlich &ndash; wir nehmen nur Projekte an, die wirklich passen."
+
+msgid "Get an evaluation of your security posture."
+msgstr "Lassen Sie Ihre Sicherheitslage bewerten."
+
+msgid "Get in touch"
+msgstr "Kontakt aufnehmen"
+
+msgid ""
+"Get in touch with Elbrus Cloud about cloud architecture, cybersecurity consulting, "
+"risk assessments, and incident response."
+msgstr ""
+"Kontaktieren Sie Elbrus Cloud zu Cloud-Architektur, Cybersicherheit, Risikoanalysen "
+"und der Reaktion auf Sicherheitsvorfälle."
+
+msgid "Get more like this"
+msgstr "Mehr davon lesen"
+
+msgid "Get the next issue."
+msgstr "Erhalten Sie die nächste Ausgabe."
+
+#, python-format
+msgid ""
+"Hi,\n"
+"\n"
+"Please confirm your subscription to the %(site)s newsletter by clicking the link below:\n"
+"\n"
+"%(url)s\n"
+"\n"
+"If you didn't request this, you can ignore this email.\n"
+msgstr ""
+"Guten Tag,\n"
+"\n"
+"bitte bestätigen Sie Ihre Anmeldung zum Newsletter von %(site)s über diesen Link:\n"
+"\n"
+"%(url)s\n"
+"\n"
+"Der Newsletter erscheint derzeit auf Englisch.\n"
+"\n"
+"Falls Sie sich nicht angemeldet haben, können Sie diese E-Mail ignorieren.\n"
+
+msgid "Hire me"
+msgstr "Jetzt anfragen"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "How can we help?"
+msgstr "Wie können wir helfen?"
+
+msgid "How we work"
+msgstr "So arbeiten wir"
+
+msgid "Industries we serve"
+msgstr "Unsere Branchen"
+
+msgid "Insights"
+msgstr "Einblicke"
+
+msgid "Insights from the team"
+msgstr "Einblicke aus dem Team"
+
+msgid ""
+"Insights on cloud architecture, cybersecurity, identity, controls, and threat response"
+" from the Elbrus Cloud team."
+msgstr ""
+"Einblicke des Teams von Elbrus Cloud zu Cloud-Architektur, Cybersicherheit, "
+"Identitäten, Maßnahmen und Abwehr von Angriffen."
+
+msgid "Knowledge transfer"
+msgstr "Wissenstransfer"
+
+msgid "Knowledge transfer baked into every engagement."
+msgstr "Wissenstransfer ist Teil jedes Projekts."
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Latest insights on cloud architecture and cybersecurity."
+msgstr "Neue Einblicke zu Cloud-Architektur und Cybersicherheit."
+
+msgid "Learn more"
+msgstr "Mehr erfahren"
+
+msgid "Let's work together."
+msgstr "Arbeiten wir zusammen."
+
+msgid "Manage or cancel your scheduled consultation."
+msgstr "Verschieben Sie Ihr Beratungsgespräch oder sagen Sie es ab."
+
+#, python-format
+msgid "Manage this booking: %(url)s"
+msgstr "Termin verwalten: %(url)s"
+
+msgid "Manage your booking"
+msgstr "Termin verwalten"
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "Message sent"
+msgstr "Nachricht gesendet"
+
+msgid ""
+"Monthly insights from Elbrus Cloud on cloud architecture, identity, controls, threat "
+"detection, and incident response."
+msgstr ""
+"Monatliche Einblicke von Elbrus Cloud zu Cloud-Architektur, Identitäten, Maßnahmen, "
+"Angriffserkennung und Vorfällen. Derzeit auf Englisch."
+
+msgid "Monthly insights on cloud architecture and cybersecurity."
+msgstr "Monatlich Neues zu Cloud-Architektur und Cybersicherheit."
+
+msgid "Monthly insights, no fluff."
+msgstr "Monatliche Einblicke, kurz und konkret."
+
+msgid "More ways we can help"
+msgstr "Weitere Leistungen"
+
+msgid "Moving to Azure?"
+msgstr "Umstieg auf Azure?"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "New posts are on the way."
+msgstr "Neue Beiträge folgen in Kürze."
+
+msgid "Newsletter"
+msgstr "Newsletter"
+
+msgid "Next"
+msgstr "Weiter"
+
+#, python-format
+msgid "No posts match &ldquo;%(query)s&rdquo;."
+msgstr "Keine Beiträge zu &bdquo;%(query)s&ldquo; gefunden."
+
+msgid "Not sure where to start?"
+msgstr "Noch unsicher, wo Sie beginnen sollen?"
+
+msgid "Notes"
+msgstr "Anmerkungen"
+
+msgid ""
+"One short, focused email per month &mdash; cloud architecture, identity, controls, and"
+" the occasional incident postmortem."
+msgstr ""
+"Eine kurze E-Mail pro Monat, derzeit auf Englisch &ndash; zu Cloud-Architektur, "
+"Identitäten, Sicherheitsmaßnahmen und gelegentlich der Analyse eines Vorfalls."
+
+msgid ""
+"One short, focused email per month: practical guidance on cloud security, lessons from"
+" real engagements, and the occasional war story."
+msgstr ""
+"Eine kurze E-Mail pro Monat: praktische Tipps zur Cloud-Sicherheit, Erfahrungen aus "
+"echten Projekten und gelegentlich eine Geschichte aus dem Ernstfall."
+
+msgid "Open menu"
+msgstr "Menü öffnen"
+
+msgid ""
+"Our consultants have spent careers &mdash; in many cases more than twenty years "
+"&mdash; working exclusively in information security. Architects, engineers, analysts, "
+"and developers, all with hands-on experience securing applications, networks, "
+"operations, and data."
+msgstr ""
+"Unsere Fachleute arbeiten seit vielen Jahren &ndash; oft seit mehr als zwanzig &ndash;"
+" ausschließlich in der Informationssicherheit. Sie kommen aus Architektur, Technik, "
+"Analyse und Entwicklung und haben praktische Erfahrung mit dem Schutz von Anwendungen,"
+" Netzwerken, Betrieb und Daten."
+
+#, python-format
+msgid "Page %(number)s of %(total)s"
+msgstr "Seite %(number)s von %(total)s"
+
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+msgid "Pagination"
+msgstr "Seitennavigation"
+
+msgid "Paid advisory line"
+msgstr "Kostenpflichtige Beratungshotline"
+
+msgid "Pending"
+msgstr "Offen"
+
+msgid ""
+"Pick a time that works for you and book a video consultation with a senior Elbrus "
+"Cloud consultant."
+msgstr ""
+"Wählen Sie eine passende Zeit und buchen Sie ein Videogespräch mit erfahrenen "
+"Fachleuten von Elbrus Cloud."
+
+msgid ""
+"Pick an appointment type, choose a time that works for you, and we'll confirm "
+"immediately with a calendar invite."
+msgstr ""
+"Wählen Sie eine Terminart und eine passende Zeit. Sie erhalten sofort eine Bestätigung"
+" mit Kalendereinladung."
+
+#, python-format
+msgid ""
+"Please <a class=\"font-medium underline\" href=\"%(contact_url)s\">use the contact "
+"form</a> and we&rsquo;ll schedule with you by email."
+msgstr ""
+"Bitte <a class=\"font-medium underline\" href=\"%(contact_url)s\">nutzen Sie das "
+"Kontaktformular</a>, dann vereinbaren wir den Termin per E-Mail."
+
+msgid "Posts tagged for sharper discovery."
+msgstr "Alle Beiträge zu diesem Schlagwort."
+
+msgid ""
+"Practical posts on cloud architecture, identity, controls, and threat response — "
+"written by the consultants who do the work."
+msgstr ""
+"Praxisnahe Beiträge zu Cloud-Architektur, Identitäten, Sicherheitsmaßnahmen und Abwehr"
+" von Angriffen – geschrieben von den Fachleuten, die diese Arbeit machen."
+
+msgid "Prefer to talk?"
+msgstr "Lieber persönlich sprechen?"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Primary"
+msgstr "Hauptnavigation"
+
+msgid "Privacy"
+msgstr "Datenschutz (auf Englisch)"
+
+msgid "Read more"
+msgstr "Weiterlesen"
+
+msgid "Read the blog"
+msgstr "Zum Blog"
+
+msgid "Ready to start?"
+msgstr "Bereit für den ersten Schritt?"
+
+msgid "Reason (optional)"
+msgstr "Grund (optional)"
+
+msgid "Reschedule"
+msgstr "Termin verschieben"
+
+msgid ""
+"Reschedule or cancel below. Changes are reflected immediately and we'll email a "
+"confirmation."
+msgstr ""
+"Hier können Sie den Termin verschieben oder absagen. Änderungen gelten sofort, und Sie"
+" erhalten eine Bestätigung per E-Mail."
+
+msgid "Resubscribe"
+msgstr "Erneut anmelden"
+
+msgid "Risk, controls, and testing"
+msgstr "Risikoanalyse, Maßnahmen und Tests"
+
+msgid "Schedule"
+msgstr "Termin buchen"
+
+msgid "Schedule a call"
+msgstr "Termin buchen"
+
+msgid "Schedule an evaluation"
+msgstr "Erstgespräch vereinbaren"
+
+msgid "Search"
+msgstr "Suchen"
+
+msgid "Search posts"
+msgstr "Beiträge durchsuchen"
+
+msgid "Search posts..."
+msgstr "Beiträge durchsuchen …"
+
+msgid ""
+"Security risk assessments, controls, and testing from Elbrus Cloud, plus CloudStart, "
+"our managed Azure foundation for growing businesses."
+msgstr ""
+"Risikoanalysen, Sicherheitsmaßnahmen und Tests von Elbrus Cloud. Dazu CloudStart, "
+"unsere verwaltete Azure-Umgebung für wachsende Unternehmen."
+
+msgid "See our services"
+msgstr "Leistungen ansehen"
+
+msgid "See plans and pricing"
+msgstr "Pakete und Preise ansehen"
+
+msgid "Send a message"
+msgstr "Nachricht senden"
+
+msgid "Send message"
+msgstr "Nachricht senden"
+
+msgid "Senior consultants only"
+msgstr "Nur erfahrene Fachleute"
+
+msgid "Senior consultants only &mdash; no junior bench billing."
+msgstr "Nur erfahrene Fachleute &ndash; keine Verrechnung von Nachwuchskräften."
+
+msgid "Senior expertise, framework rigor, pragmatic delivery"
+msgstr "Langjährige Erfahrung, anerkannte Standards, pragmatische Umsetzung"
+
+msgid "Service"
+msgstr "Leistung"
+
+msgid "Service catalog coming soon."
+msgstr "Unsere Leistungen finden Sie hier in Kürze."
+
+msgid "Services"
+msgstr "Leistungen"
+
+msgid "Services will be listed here shortly."
+msgstr "Unsere Leistungen finden Sie hier in Kürze."
+
+msgid "Site"
+msgstr "Website"
+
+msgid "Sitemap"
+msgstr "Sitemap"
+
+msgid "Skip to main content"
+msgstr "Zum Hauptinhalt springen"
+
+msgid "Speak with a senior consultant."
+msgstr "Sprechen Sie mit erfahrenen Fachleuten."
+
+msgid "Start here"
+msgstr "Hier beginnen"
+
+msgid ""
+"Start with risk, controls, and testing. Add CloudStart when you are ready to move to "
+"Azure, and call on us for the rest of the security lifecycle."
+msgstr ""
+"Beginnen Sie mit Risikoanalyse, Maßnahmen und Tests. Ergänzen Sie CloudStart, wenn Sie"
+" auf Azure umsteigen möchten. Auch bei allen weiteren Sicherheitsthemen sind wir für "
+"Sie da."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Stay in touch"
+msgstr "In Kontakt bleiben"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "Subscribe"
+msgstr "Abonnieren"
+
+msgid "Subscribe to the monthly newsletter."
+msgstr "Abonnieren Sie den monatlichen Newsletter."
+
+msgid "Subscribe to the newsletter"
+msgstr "Newsletter abonnieren"
+
+msgid "Subscription confirmed"
+msgstr "Anmeldung bestätigt"
+
+msgid "Tag"
+msgstr "Schlagwort"
+
+msgid "Tags"
+msgstr "Schlagwörter"
+
+msgid "Take the next step"
+msgstr "Der nächste Schritt"
+
+msgid "Tell us a bit about what you are working on..."
+msgstr "Erzählen Sie uns kurz, woran Sie arbeiten …"
+
+msgid ""
+"Tell us a bit about your environment and goals. We'll respond with concrete next "
+"steps, typically within one business day."
+msgstr ""
+"Erzählen Sie uns kurz von Ihrer Umgebung und Ihren Zielen. Wir antworten mit konkreten"
+" nächsten Schritten, in der Regel innerhalb eines Werktags."
+
+msgid ""
+"Tell us about your environment and we&rsquo;ll recommend the right starting point "
+"&mdash; no obligation, no junior handoff."
+msgstr ""
+"Erzählen Sie uns von Ihrer Umgebung und wir empfehlen Ihnen den passenden Einstieg "
+"&ndash; unverbindlich und ohne Weitergabe an Nachwuchskräfte."
+
+msgid "Tell us what you need."
+msgstr "Sagen Sie uns, was Sie brauchen."
+
+msgid "Terms of Service"
+msgstr "Nutzungsbedingungen (auf Englisch)"
+
+msgid "Thanks - we will be in touch shortly."
+msgstr "Danke – wir melden uns in Kürze."
+
+msgid "Thanks for reaching out"
+msgstr "Danke für Ihre Nachricht"
+
+msgid "Thanks — we got your message."
+msgstr "Danke – Ihre Nachricht ist angekommen."
+
+#, python-format
+msgid ""
+"Thanks, %(email)s — your subscription is confirmed. The first issue will land in your "
+"inbox soon."
+msgstr ""
+"Danke, %(email)s – Ihre Anmeldung ist bestätigt. Die erste Ausgabe kommt in Kürze in "
+"Ihr Postfach."
+
+msgid "That time is no longer available."
+msgstr "Dieser Termin ist nicht mehr verfügbar. Bitte wählen Sie einen anderen."
+
+msgid "That time was just booked. Please pick another."
+msgstr "Dieser Termin wurde soeben vergeben. Bitte wählen Sie einen anderen."
+
+msgid "The booking calendar requires JavaScript."
+msgstr "Der Buchungskalender benötigt JavaScript."
+
+msgid ""
+"This appointment has been cancelled. You can book a new time whenever you're ready."
+msgstr "Dieser Termin wurde abgesagt. Sie können jederzeit einen neuen buchen."
+
+#, python-format
+msgid ""
+"This booking has been cancelled. To book a new time, <a href=\"%(schedule_url)s\" "
+"class=\"font-semibold text-summit-700 hover:text-aurora-700\">visit the booking "
+"page</a>."
+msgstr ""
+"Dieser Termin wurde abgesagt. <a href=\"%(schedule_url)s\" class=\"font-semibold text-"
+"summit-700 hover:text-aurora-700\">Buchen Sie hier einen neuen Termin</a>."
+
+msgid "This booking is in the past and can no longer be changed."
+msgstr "Dieser Termin liegt in der Vergangenheit und kann nicht mehr geändert werden."
+
+msgid "This field is required."
+msgstr "Dieses Feld ist erforderlich."
+
+msgid "This page doesn't exist or has moved."
+msgstr "Diese Seite gibt es nicht oder sie wurde verschoben."
+
+msgid "Too many requests"
+msgstr "Zu viele Anfragen"
+
+msgid "Too many requests. Please slow down and try again later."
+msgstr "Zu viele Anfragen. Bitte versuchen Sie es später erneut."
+
+msgid ""
+"Twenty-plus years per consultant. Architects, engineers, analysts, and developers who "
+"have built and defended systems at scale."
+msgstr ""
+"Mehr als zwanzig Jahre Erfahrung pro Person: Fachleute für Architektur, Technik, "
+"Analyse und Entwicklung, die große Systeme aufgebaut und verteidigt haben."
+
+msgid "Two decades of focused expertise"
+msgstr "Zwei Jahrzehnte gezielte Erfahrung"
+
+msgid "Unsubscribed"
+msgstr "Abgemeldet"
+
+msgid "Vetted by"
+msgstr "Geprüft von"
+
+#, python-format
+msgid "Want to talk about %(name)s?"
+msgstr "Möchten Sie über das Thema %(name)s sprechen?"
+
+msgid ""
+"We find your security gaps, put the right controls in place, and test that they hold. "
+"Two decades of experience across financial services, healthcare, manufacturing, and "
+"communications."
+msgstr ""
+"Wir finden Ihre Sicherheitslücken, setzen die passenden Maßnahmen um und prüfen, ob "
+"sie halten. Zwei Jahrzehnte Erfahrung in Finanzwesen, Gesundheitswesen, Industrie und "
+"Telekommunikation."
+
+msgid ""
+"We just sent you a confirmation email. Click the link inside to finish subscribing. If"
+" you don't see it in a minute, take a peek in your spam folder."
+msgstr ""
+"Wir haben Ihnen soeben eine Bestätigungs-E-Mail gesendet. Klicken Sie auf den Link "
+"darin, um die Anmeldung abzuschließen. Falls sie nach einer Minute nicht da ist, sehen"
+" Sie bitte im Spam-Ordner nach."
+
+msgid "We never share your data."
+msgstr "Wir geben Ihre Daten nicht weiter."
+
+msgid "We read every note personally."
+msgstr "Wir lesen jede Nachricht persönlich."
+
+msgid ""
+"We translate NIST, CIS, and ISO 27001 into concrete controls and prioritized roadmaps "
+"tied to your business outcomes."
+msgstr ""
+"Wir übersetzen NIST, CIS und ISO 27001 in konkrete Maßnahmen und priorisierte Pläne, "
+"die sich an Ihren Geschäftszielen orientieren."
+
+msgid ""
+"We use cookies to understand how visitors use our site and to measure the performance "
+"of our marketing. You can accept all, decline non-essential, or read our"
+msgstr ""
+"Wir verwenden Cookies, um zu verstehen, wie unsere Website genutzt wird, und um die "
+"Wirkung unseres Marketings zu messen. Sie können alle akzeptieren, nicht notwendige "
+"ablehnen oder mehr erfahren in unserer"
+
+msgid "We use double opt-in. No spam, ever. Unsubscribe in one click from any email."
+msgstr ""
+"Sie bestätigen Ihre Anmeldung per E-Mail (Double-Opt-in). Kein Spam. Die Abmeldung ist"
+" in jeder E-Mail mit einem Klick möglich."
+
+msgid "We&rsquo;ll point you to the right engagement."
+msgstr "Wir zeigen Ihnen den passenden Einstieg."
+
+msgid "When"
+msgstr "Wann"
+
+msgid "Where"
+msgstr "Ort"
+
+msgid "Why Elbrus Cloud"
+msgstr "Warum Elbrus Cloud"
+
+msgid "You&rsquo;ll meet a senior consultant &mdash; not a sales engineer."
+msgstr "Sie sprechen mit erfahrenen Fachleuten &ndash; nicht mit dem Vertrieb."
+
+msgid "You're in."
+msgstr "Sie sind dabei."
+
+msgid ""
+"You're sending requests faster than we allow. Please wait a few minutes and try again."
+" If you believe this is an error, let us know."
+msgstr ""
+"Sie senden schneller Anfragen, als wir zulassen. Bitte warten Sie einige Minuten und "
+"versuchen Sie es erneut. Wenn Sie das für einen Fehler halten, geben Sie uns Bescheid."
+
+msgid "You've been unsubscribed."
+msgstr "Sie wurden abgemeldet."
+
+msgid "Your booking"
+msgstr "Ihr Termin"
+
+msgid "Your message was received. We will reply soon."
+msgstr "Ihre Nachricht ist angekommen. Wir antworten in Kürze."
+
+msgid "Your name"
+msgstr "Ihr Name"
+
+#, python-format
+msgid "[%(site)s] Booking cancelled: %(type)s"
+msgstr "[%(site)s] Termin abgesagt: %(type)s"
+
+#, python-format
+msgid "[%(site)s] Booking confirmed: %(type)s"
+msgstr "[%(site)s] Termin bestätigt: %(type)s"
+
+#, python-format
+msgid "[%(site)s] Booking rescheduled: %(type)s"
+msgstr "[%(site)s] Termin verschoben: %(type)s"
+
+msgid "min"
+msgstr "Min."
+
+msgid "peak precision"
+msgstr "präzise bis zum Gipfel"
+
+msgid "privacy notice"
+msgstr "Datenschutzerklärung (auf Englisch)"
+
+msgid "you@example.com"
+msgstr "sie@beispiel.at"

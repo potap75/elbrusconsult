@@ -13,6 +13,18 @@ class ServiceAdmin(admin.ModelAdmin):
     fieldsets = (
         (None, {"fields": ("name", "slug", "icon", "order")}),
         ("Content", {"fields": ("tagline", "summary", "body_markdown")}),
+        (
+            "German",
+            {
+                "fields": (
+                    "name_de",
+                    "tagline_de",
+                    "summary_de",
+                    "body_markdown_de",
+                    "meta_description_de",
+                )
+            },
+        ),
         ("Flags", {"fields": ("is_featured", "is_published")}),
         ("SEO", {"fields": ("meta_description",)}),
     )

@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+import { locale, t } from "./i18n";
 import {
+  formatDayKey,
   isInMonth,
-  localDayKey,
   monthGridDays,
   monthLabel,
   nextMonth,
@@ -41,9 +42,9 @@ export function StepCalendar({
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900">Pick a date</h2>
+          <h2 className="text-lg font-semibold text-slate-900">{t.pickDate}</h2>
           <p className="mt-1 text-sm text-slate-600">
-            Dates with availability are highlighted. Times shown in{" "}
+            {t.datesHint}{" "}
             <span className="font-medium">{timezone}</span>.
           </p>
         </div>
@@ -52,7 +53,7 @@ export function StepCalendar({
             type="button"
             onClick={() => onMonthChange(prevMonth(monthAnchor))}
             className="rounded-md border border-slate-300 px-2 py-1 text-sm hover:bg-slate-50"
-            aria-label="Previous month"
+            aria-label={t.previousMonth}
           >
             &larr;
           </button>
@@ -63,7 +64,7 @@ export function StepCalendar({
             type="button"
             onClick={() => onMonthChange(nextMonth(monthAnchor))}
             className="rounded-md border border-slate-300 px-2 py-1 text-sm hover:bg-slate-50"
-            aria-label="Next month"
+            aria-label={t.nextMonth}
           >
             &rarr;
           </button>
@@ -71,14 +72,16 @@ export function StepCalendar({
       </div>
 
       <div className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-medium text-slate-500">
-        {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
+        {locale.weekdays.map((d) => (
           <div key={d} className="py-1">{d}</div>
         ))}
       </div>
       <div className="grid grid-cols-7 gap-1">
         {days.map((day) => {
-          const key = localDayKey(day, timezone);
-          const inMonth = isInMonth(day, monthAnchor, timezone);
+          // Grid days are plain calendar dates, so they must not be shifted into
+          // the selected time zone again.
+          const key = ymd(day);
+          const inMonth = isInMonth(key, monthAnchor, timezone);
           const slots = slotsByDay[key] ?? [];
           const hasSlots = slots.length > 0;
           const isPast = key < today;
@@ -86,7 +89,7 @@ export function StepCalendar({
           const disabled = !inMonth || isPast || !hasSlots;
           return (
             <button
-              key={`${ymd(day)}-${key}`}
+              key={key}
               type="button"
               disabled={disabled}
               onClick={() => onPickDay(key)}
@@ -98,7 +101,7 @@ export function StepCalendar({
                     ? "bg-summit-600 text-white"
                     : "bg-white border border-slate-200 text-slate-700 hover:border-summit-400 hover:text-summit-700"
               } ${keyboardFocus === key && !disabled ? "ring-2 ring-summit-300" : ""}`}
-              aria-label={key + (hasSlots ? `, ${slots.length} times available` : ", no availability")}
+              aria-label={`${formatDayKey(key)}, ${hasSlots ? t.timesAvailable(slots.length) : t.noAvailability}`}
             >
               <span>{day.getDate()}</span>
               {hasSlots && inMonth && !isSelected && !isPast && (
@@ -110,7 +113,7 @@ export function StepCalendar({
       </div>
 
       {loading && (
-        <p className="mt-4 text-sm text-slate-500">Loading availability...</p>
+        <p className="mt-4 text-sm text-slate-500">{t.loading}</p>
       )}
     </div>
   );

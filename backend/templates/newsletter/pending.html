@@ -1,6 +1,7 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
   {% url 'home' as home_url %}
-  {% include "partials/_status_card.html" with status_icon="envelope" status_eyebrow="Almost there" status_heading="Check your inbox." status_lead="We just sent you a confirmation email. Click the link inside to finish subscribing. If you don't see it in a minute, take a peek in your spam folder." status_primary_cta_label="Back to home" status_primary_cta_url=home_url %}
+  {% include "partials/_status_card.html" with status_icon="envelope" status_eyebrow=_("Almost there") status_heading=_("Check your inbox.") status_lead=_("We just sent you a confirmation email. Click the link inside to finish subscribing. If you don't see it in a minute, take a peek in your spam folder.") status_primary_cta_label=_("Back to home") status_primary_cta_url=home_url %}
 {% endblock %}

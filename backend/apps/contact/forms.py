@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from .models import ContactMessage
 
@@ -18,7 +19,7 @@ class ContactForm(forms.ModelForm):
                 attrs={
                     "class": "form-input",
                     "autocomplete": "name",
-                    "placeholder": "Your name",
+                    "placeholder": _("Your name"),
                     "required": True,
                 }
             ),
@@ -26,7 +27,7 @@ class ContactForm(forms.ModelForm):
                 attrs={
                     "class": "form-input",
                     "autocomplete": "email",
-                    "placeholder": "you@example.com",
+                    "placeholder": _("you@example.com"),
                     "required": True,
                 }
             ),
@@ -34,17 +35,17 @@ class ContactForm(forms.ModelForm):
                 attrs={
                     "class": "form-input",
                     "autocomplete": "organization",
-                    "placeholder": "Company (optional)",
+                    "placeholder": _("Company (optional)"),
                 }
             ),
             "subject": forms.TextInput(
-                attrs={"class": "form-input", "placeholder": "How can we help?"}
+                attrs={"class": "form-input", "placeholder": _("How can we help?")}
             ),
             "message": forms.Textarea(
                 attrs={
                     "class": "form-input",
                     "rows": 6,
-                    "placeholder": "Tell us a bit about what you are working on...",
+                    "placeholder": _("Tell us a bit about what you are working on..."),
                     "required": True,
                 }
             ),

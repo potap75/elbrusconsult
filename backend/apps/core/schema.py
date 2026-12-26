@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 from django.conf import settings
+from django.urls import reverse
+from django.utils.translation import get_language, gettext
 
 
 def organization_schema() -> dict:
@@ -12,7 +14,7 @@ def organization_schema() -> dict:
         "name": settings.SITE_NAME,
         "url": settings.SITE_URL,
         "logo": f"{settings.SITE_URL}/static/img/logo.png",
-        "description": settings.SITE_TAGLINE,
+        "description": gettext(settings.SITE_TAGLINE),
         "email": settings.INFO_EMAIL,
         "sameAs": [],
     }
@@ -28,9 +30,10 @@ def website_schema() -> dict:
         "@type": "WebSite",
         "name": settings.SITE_NAME,
         "url": settings.SITE_URL,
+        "inLanguage": get_language(),
         "potentialAction": {
             "@type": "SearchAction",
-            "target": f"{settings.SITE_URL}/blog/?q={{search_term_string}}",
+            "target": f"{settings.SITE_URL}{reverse('blog-list')}?q={{search_term_string}}",
             "query-input": "required name=search_term_string",
         },
     }

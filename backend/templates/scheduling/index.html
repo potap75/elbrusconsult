@@ -1,13 +1,17 @@
 {% extends "base.html" %}
+{% load i18n %}
 {% load icons static seo_tags %}
 
 {% block content %}
-  {% include "partials/_page_hero.html" with hero_eyebrow="Schedule" hero_heading="Book a consultation" hero_lead="Pick an appointment type, choose a time that works for you, and we'll confirm immediately with a calendar invite." %}
+  {% include "partials/_page_hero.html" with hero_eyebrow=_("Schedule") hero_heading=_("Book a consultation") hero_lead=_("Pick an appointment type, choose a time that works for you, and we'll confirm immediately with a calendar invite.") %}
 
   <section class="relative isolate overflow-hidden bg-slate-50">
     <div class="topographic-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      {% if LANGUAGE_CODE == "de" %}
+        <p class="mb-8 text-sm leading-relaxed text-slate-600" data-reveal="card">Die Gespräche führen wir auf Englisch. Schreiben können Sie uns gern auf Deutsch.</p>
+      {% endif %}
       {% comment %}
         Anchor for the React island. The card-glass wrapper styles the
         server-rendered skeleton/fallback; the island itself replaces the
@@ -15,6 +19,7 @@
       {% endcomment %}
       <div id="schedule-root"
            class="card-glass relative p-2"
+           data-locale="{{ LANGUAGE_CODE }}"
            data-appointment-types-url="{{ appointment_types_endpoint }}"
            data-slots-url="{{ slots_endpoint }}"
            data-bookings-url="{{ bookings_endpoint }}"
@@ -27,10 +32,12 @@
         {# Server-rendered fallback (also runs for users with JS disabled). #}
         <noscript>
           <div class="rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-900">
-            <p class="font-semibold">The booking calendar requires JavaScript.</p>
+            <p class="font-semibold">{% translate "The booking calendar requires JavaScript." %}</p>
             <p class="mt-1 text-sm">
-              Please <a class="font-medium underline" href="{% url 'contact' %}">use the contact form</a>
-              and we&rsquo;ll schedule with you by email.
+              {% url 'contact' as contact_url %}{% blocktranslate trimmed %}
+                Please <a class="font-medium underline" href="{{ contact_url }}">use the contact form</a>
+                and we&rsquo;ll schedule with you by email.
+              {% endblocktranslate %}
             </p>
           </div>
         </noscript>
@@ -50,19 +57,19 @@
           <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">
             {% heroicon "clock" class="h-3.5 w-3.5" %}
           </span>
-          <span>30-min discovery calls land instantly on your calendar.</span>
+          <span>{% translate "30-min discovery calls land instantly on your calendar." %}</span>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">
             {% heroicon "user-group" class="h-3.5 w-3.5" %}
           </span>
-          <span>You&rsquo;ll meet a senior consultant &mdash; not a sales engineer.</span>
+          <span>{% translate "You&rsquo;ll meet a senior consultant &mdash; not a sales engineer." %}</span>
         </li>
         <li class="flex items-start gap-3">
           <span class="mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-aurora-400 to-aurora-700 text-white shadow-tile-glow">
             {% heroicon "shield-check" class="h-3.5 w-3.5" %}
           </span>
-          <span>Free, no obligation &mdash; we only book real engagements that fit.</span>
+          <span>{% translate "Free, no obligation &mdash; we only book real engagements that fit." %}</span>
         </li>
       </ul>
     </div>

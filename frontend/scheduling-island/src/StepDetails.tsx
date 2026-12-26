@@ -1,5 +1,6 @@
 import type { AppointmentType, BookingFormState, Service } from "./types";
-import { formatLongDate, formatTime } from "./dateUtils";
+import { formatDateAndTime } from "./dateUtils";
+import { t } from "./i18n";
 
 type Props = {
   appointmentType: AppointmentType;
@@ -40,13 +41,13 @@ export function StepDetails({
     >
       <div className="md:col-span-2 rounded-md border border-summit-200 bg-summit-50 px-4 py-3 text-sm text-summit-900">
         <strong>{appointmentType.name}</strong> &middot;{" "}
-        {appointmentType.duration_minutes} min &middot;{" "}
-        {formatLongDate(slot, timezone)} at {formatTime(slot, timezone)} ({timezone})
+        {t.minutes(appointmentType.duration_minutes)} &middot;{" "}
+        {formatDateAndTime(slot, timezone)} ({timezone})
       </div>
 
       <div>
         <label className="block text-sm font-medium text-slate-700" htmlFor="sched-name">
-          Name <span className="text-rose-600">*</span>
+          {t.name} <span className="text-rose-600">*</span>
         </label>
         <input
           id="sched-name"
@@ -64,7 +65,7 @@ export function StepDetails({
 
       <div>
         <label className="block text-sm font-medium text-slate-700" htmlFor="sched-email">
-          Email <span className="text-rose-600">*</span>
+          {t.email} <span className="text-rose-600">*</span>
         </label>
         <input
           id="sched-email"
@@ -82,7 +83,7 @@ export function StepDetails({
 
       <div>
         <label className="block text-sm font-medium text-slate-700" htmlFor="sched-company">
-          Company
+          {t.company}
         </label>
         <input
           id="sched-company"
@@ -96,7 +97,7 @@ export function StepDetails({
 
       <div>
         <label className="block text-sm font-medium text-slate-700" htmlFor="sched-phone">
-          Phone
+          {t.phone}
         </label>
         <input
           id="sched-phone"
@@ -110,7 +111,7 @@ export function StepDetails({
 
       <div className="md:col-span-2">
         <label className="block text-sm font-medium text-slate-700" htmlFor="sched-service">
-          Topic / service area
+          {t.topic}
         </label>
         <select
           id="sched-service"
@@ -118,7 +119,7 @@ export function StepDetails({
           value={form.service}
           onChange={(e) => onUpdate("service", e.target.value)}
         >
-          <option value="">Choose one (optional)...</option>
+          <option value="">{t.topicPlaceholder}</option>
           {services.map((s) => (
             <option key={s.id} value={String(s.id)}>{s.name}</option>
           ))}
@@ -127,13 +128,13 @@ export function StepDetails({
 
       <div className="md:col-span-2">
         <label className="block text-sm font-medium text-slate-700" htmlFor="sched-notes">
-          Notes
+          {t.notes}
         </label>
         <textarea
           id="sched-notes"
           className={inputClass}
           rows={4}
-          placeholder="Anything we should know? Scope, urgency, environments..."
+          placeholder={t.notesPlaceholder}
           value={form.notes}
           onChange={(e) => onUpdate("notes", e.target.value)}
         />
@@ -151,7 +152,7 @@ export function StepDetails({
           disabled={submitting}
           className="inline-flex items-center rounded-md bg-summit-600 px-5 py-3 text-white font-semibold hover:bg-summit-700 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {submitting ? "Booking..." : "Confirm booking"}
+          {submitting ? t.submitting : t.submit}
         </button>
       </div>
     </form>

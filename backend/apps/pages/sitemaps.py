@@ -1,12 +1,11 @@
-from django.contrib.sitemaps import Sitemap
+from core.sitemaps import BilingualSitemap
 
 from .models import Service
 
 
-class ServiceSitemap(Sitemap):
+class ServiceSitemap(BilingualSitemap):
     changefreq = "monthly"
     priority = 0.7
-    protocol = "https"
 
     def items(self):
         return Service.objects.filter(is_published=True)

@@ -1,4 +1,5 @@
-import { formatLongDate, formatTime } from "./dateUtils";
+import { t } from "./i18n";
+import { formatDayKey, formatLongDate, formatTime } from "./dateUtils";
 
 type Props = {
   dayKey: string;
@@ -18,6 +19,7 @@ const COMMON_TIMEZONES = [
   "Europe/London",
   "Europe/Paris",
   "Europe/Berlin",
+  "Europe/Vienna",
   "Asia/Dubai",
   "Asia/Kolkata",
   "Asia/Singapore",
@@ -36,15 +38,15 @@ export function StepTimes({
 }: Props) {
   const displayDate = slots[0]
     ? formatLongDate(slots[0], timezone)
-    : new Date(dayKey).toDateString();
+    : formatDayKey(dayKey);
 
   return (
     <div>
-      <h2 className="text-lg font-semibold text-slate-900">Pick a time</h2>
+      <h2 className="text-lg font-semibold text-slate-900">{t.pickTime}</h2>
       <p className="mt-1 text-sm text-slate-600">{displayDate}</p>
 
       <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
-        <label htmlFor="sched-tz" className="text-slate-600">Times in:</label>
+        <label htmlFor="sched-tz" className="text-slate-600">{t.timesIn}</label>
         <select
           id="sched-tz"
           value={timezone}
@@ -62,7 +64,7 @@ export function StepTimes({
 
       {slots.length === 0 ? (
         <p className="mt-4 text-sm text-slate-500">
-          No times left for this day. Pick another date.
+          {t.noTimes}
         </p>
       ) : (
         <div className="mt-4 grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2">

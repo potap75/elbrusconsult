@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/stepappointmenttype.tsx","./src/stepcalendar.tsx","./src/stepdetails.tsx","./src/stepdone.tsx","./src/steptimes.tsx","./src/stepper.tsx","./src/api.ts","./src/dateutils.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts"],"version":"5.9.3"}
+{"root":["./src/App.tsx","./src/StepAppointmentType.tsx","./src/StepCalendar.tsx","./src/StepDetails.tsx","./src/StepDone.tsx","./src/StepTimes.tsx","./src/Stepper.tsx","./src/api.ts","./src/dateUtils.ts","./src/i18n.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts"],"version":"5.9.3"}

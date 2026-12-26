@@ -1,4 +1,4 @@
-{% comment %}
+{% load i18n %}{% comment %}
 Reusable advisory phone block. Renders only when SITE_ADVISORY_PHONE is set.
 
 Variants:
@@ -13,7 +13,7 @@ Variants:
     <a href="{{ SITE_ADVISORY_PHONE_TEL }}"
        class="inline-flex items-center rounded-md border border-white/30 px-5 py-3 font-semibold hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-300 focus-visible:ring-offset-2 focus-visible:ring-offset-summit-800"
        data-track="phone_click">
-      Call for advice
+      {% translate "Call for advice" %}
     </a>
   {% elif variant == "stack" %}
     <div class="mt-2">
@@ -23,20 +23,20 @@ Variants:
         {% heroicon "phone" class="h-5 w-5 text-aurora-700" %}
         {{ SITE_ADVISORY_PHONE }}
       </a>
-      <p class="mt-1 text-xs text-slate-500">Paid advisory line</p>
+      <p class="mt-1 text-xs text-slate-500">{% translate "Paid advisory line" %}</p>
     </div>
   {% elif variant == "card" %}
     <div class="card-glass relative flex flex-col gap-4 p-6 sm:p-8 mb-8" data-reveal="card">
       <div class="flex items-center gap-3">
         {% include "partials/_service_icon_tile.html" with icon="phone" %}
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">Prefer to talk?</p>
-          <p class="font-display text-lg font-semibold tracking-tight text-slate-900">Speak with a senior consultant.</p>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-aurora-700">{% translate "Prefer to talk?" %}</p>
+          <p class="font-display text-lg font-semibold tracking-tight text-slate-900">{% translate "Speak with a senior consultant." %}</p>
         </div>
       </div>
       <p class="text-slate-600 leading-relaxed">
-        Call our cybersecurity advice line for immediate guidance on architecture,
-        controls, or incident response.
+        {% blocktranslate trimmed %}Call our cybersecurity advice line for immediate guidance on architecture,
+        controls, or incident response.{% endblocktranslate %}
       </p>
       <div>
         <a href="{{ SITE_ADVISORY_PHONE_TEL }}"
@@ -45,7 +45,7 @@ Variants:
           {% heroicon "phone" class="h-5 w-5 text-aurora-700" %}
           {{ SITE_ADVISORY_PHONE }}
         </a>
-        <p class="mt-1 text-xs text-slate-500">Paid advisory line</p>
+        <p class="mt-1 text-xs text-slate-500">{% translate "Paid advisory line" %}</p>
       </div>
       <span class="card-glass-glow" aria-hidden="true"></span>
     </div>
@@ -58,6 +58,6 @@ Variants:
         {{ SITE_ADVISORY_PHONE }}
       </a>
     </p>
-    <p class="mt-1 text-xs text-slate-400">Paid advisory line</p>
+    <p class="mt-1 text-xs text-slate-400">{% translate "Paid advisory line" %}</p>
   {% endif %}
 {% endif %}

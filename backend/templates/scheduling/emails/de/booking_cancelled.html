@@ -1,0 +1,19 @@
+{% load i18n_extras %}<!doctype html>
+<html lang="de">
+  <body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #0f172a; max-width: 560px; margin: 0 auto; padding: 24px;">
+    <h1 style="font-size: 20px; margin: 0 0 16px;">Ihr Termin wurde abgesagt</h1>
+    <p>Guten Tag {{ booking.name }},</p>
+    <p>
+      Ihr Termin bei {{ site_name }} wurde abgesagt: <strong>{{ booking.appointment_type|tr:"name" }}</strong>, {{ when }}.
+    </p>
+    <p>
+      Falls das nicht beabsichtigt war, antworten Sie einfach auf diese E-Mail. Wir kümmern uns darum.
+    </p>
+    <p>
+      <a href="{{ schedule_url }}">Neuen Termin buchen</a>
+    </p>
+    <p style="color: #64748b; font-size: 13px; margin-top: 32px;">
+      {{ site_name }} &middot; <a href="{{ site_url }}">{{ site_url }}</a>
+    </p>
+  </body>
+</html>

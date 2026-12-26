@@ -1,5 +1,6 @@
-import { addDays, addMonths, endOfMonth, format, startOfMonth } from "date-fns";
+import { addDays, addMonths, endOfMonth, format, parseISO, startOfMonth } from "date-fns";
 import { formatInTimeZone, toZonedTime } from "date-fns-tz";
+import { locale, t } from "./i18n";
 
 export function detectTimezone(fallback: string): string {
   try {
@@ -17,7 +18,7 @@ export function monthGridDays(monthAnchor: Date, timezone: string): Date[] {
   const localAnchor = toZonedTime(monthAnchor, timezone);
   const first = startOfMonth(localAnchor);
   const last = endOfMonth(localAnchor);
-  const start = addDays(first, -first.getDay());
+  const start = addDays(first, -((first.getDay() - locale.weekStart + 7) % 7));
   const days: Date[] = [];
   let cursor = start;
   while (cursor <= last || days.length % 7 !== 0) {
@@ -44,7 +45,16 @@ export function formatTime(d: Date, timezone: string): string {
 }
 
 export function formatLongDate(d: Date, timezone: string): string {
-  return formatInTimeZone(d, timezone, "EEEE, MMMM d, yyyy");
+  return formatInTimeZone(d, timezone, locale.longDate, { locale: locale.dateFns });
+}
+
+export function formatDateAndTime(d: Date, timezone: string): string {
+  return t.dateAndTime(formatLongDate(d, timezone), formatTime(d, timezone));
+}
+
+/** Long date for a "yyyy-MM-dd" key, without a time zone shift. */
+export function formatDayKey(key: string): string {
+  return format(parseISO(key), locale.longDate, { locale: locale.dateFns });
 }
 
 export function nextMonth(d: Date): Date {
@@ -56,14 +66,11 @@ export function prevMonth(d: Date): Date {
 }
 
 export function monthLabel(d: Date, timezone: string): string {
-  return formatInTimeZone(d, timezone, "MMMM yyyy");
+  return formatInTimeZone(d, timezone, "MMMM yyyy", { locale: locale.dateFns });
 }
 
-export function isInMonth(day: Date, monthAnchor: Date, timezone: string): boolean {
-  return (
-    formatInTimeZone(day, timezone, "yyyy-MM") ===
-    formatInTimeZone(monthAnchor, timezone, "yyyy-MM")
-  );
+export function isInMonth(dayKey: string, monthAnchor: Date, timezone: string): boolean {
+  return dayKey.slice(0, 7) === formatInTimeZone(monthAnchor, timezone, "yyyy-MM");
 }
 
 export function todayKey(timezone: string): string {

@@ -11,13 +11,13 @@
       <tr>
         <td style="padding: 4px 12px 4px 0; color: #475569;">Was</td>
         <td style="padding: 4px 0; text-decoration: line-through; color: #94a3b8;">
-          {{ old_booking.start_at|date:"l, F j, Y" }} at {{ old_booking.start_at|date:"H:i" }} UTC
+          {{ old_when }}
         </td>
       </tr>
       <tr>
         <td style="padding: 4px 12px 4px 0; color: #475569;">Now</td>
         <td style="padding: 4px 0;">
-          {{ booking.start_at|date:"l, F j, Y" }} at {{ booking.start_at|date:"H:i" }} UTC
+          {{ when }}
           <span style="color: #64748b;">({{ booking.appointment_type.duration_minutes }} min)</span>
         </td>
       </tr>

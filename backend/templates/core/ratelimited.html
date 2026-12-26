@@ -1,7 +1,8 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
   {% url 'home' as home_url %}
   {% url 'contact' as contact_url %}
-  {% include "partials/_status_card.html" with status_tone="warning" status_icon="exclamation-triangle" status_eyebrow="429 — slow down" status_heading="Too many requests" status_lead="You're sending requests faster than we allow. Please wait a few minutes and try again. If you believe this is an error, let us know." status_primary_cta_label="Back to home" status_primary_cta_url=home_url status_secondary_cta_label="Contact us" status_secondary_cta_url=contact_url %}
+  {% include "partials/_status_card.html" with status_tone="warning" status_icon="exclamation-triangle" status_eyebrow=_("429 — slow down") status_heading=_("Too many requests") status_lead=_("You're sending requests faster than we allow. Please wait a few minutes and try again. If you believe this is an error, let us know.") status_primary_cta_label=_("Back to home") status_primary_cta_url=home_url status_secondary_cta_label=_("Contact us") status_secondary_cta_url=contact_url %}
 {% endblock %}

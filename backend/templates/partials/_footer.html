@@ -1,4 +1,4 @@
-<footer class="relative isolate mt-16 overflow-hidden bg-slate-900 text-slate-300">
+{% load i18n %}<footer class="relative isolate mt-16 overflow-hidden bg-slate-900 text-slate-300">
   {# Subtle aurora hairline above the footer to echo the brand mark. #}
   <div aria-hidden="true"
        class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-aurora-500/60 to-transparent"></div>
@@ -11,7 +11,7 @@
   <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
     <div>
       <p class="font-display text-white text-xl font-semibold tracking-tight">{{ SITE_NAME }}</p>
-      <p class="mt-3 text-sm leading-relaxed">{{ SITE_TAGLINE }}</p>
+      <p class="mt-3 text-sm leading-relaxed">{% translate SITE_TAGLINE %}</p>
       <p class="mt-4 text-sm">
         <a class="inline-flex items-center gap-1.5 hover:text-white transition-colors"
            href="mailto:{{ INFO_EMAIL }}">{{ INFO_EMAIL }}</a>
@@ -19,42 +19,43 @@
       {% include "partials/_advisory_phone.html" with variant="inline" %}
     </div>
 
-    <nav aria-label="Footer">
-      <p class="text-white text-xs font-semibold uppercase tracking-[0.2em]">Site</p>
+    <nav aria-label="{% translate "Footer" %}">
+      <p class="text-white text-xs font-semibold uppercase tracking-[0.2em]">{% translate "Site" %}</p>
       <ul class="mt-4 space-y-2 text-sm">
-        <li><a class="transition-colors hover:text-white" href="{% url 'home' %}">Home</a></li>
-        <li><a class="transition-colors hover:text-white" href="{% url 'services-list' %}">Services</a></li>
-        <li><a class="transition-colors hover:text-white" href="{% url 'about' %}">About</a></li>
+        <li><a class="transition-colors hover:text-white" href="{% url 'home' %}">{% translate "Home" %}</a></li>
+        <li><a class="transition-colors hover:text-white" href="{% url 'services-list' %}">{% translate "Services" %}</a></li>
+        <li><a class="transition-colors hover:text-white" href="{% url 'about' %}">{% translate "About" %}</a></li>
         <li><a class="transition-colors hover:text-white" href="{% url 'blog-list' %}">Blog</a></li>
-        <li><a class="transition-colors hover:text-white" href="{% url 'contact' %}">Contact</a></li>
+        <li><a class="transition-colors hover:text-white" href="{% url 'contact' %}">{% translate "Contact" %}</a></li>
       </ul>
+      {% if language_links %}<div class="mt-4 text-sm">{% include "partials/_language_switcher.html" with dark=True %}</div>{% endif %}
     </nav>
 
     <div>
-      <p class="text-white text-xs font-semibold uppercase tracking-[0.2em]">Stay in touch</p>
-      <p class="mt-4 text-sm leading-relaxed">Monthly insights on cloud architecture and cybersecurity.</p>
+      <p class="text-white text-xs font-semibold uppercase tracking-[0.2em]">{% translate "Stay in touch" %}</p>
+      <p class="mt-4 text-sm leading-relaxed">{% translate "Monthly insights on cloud architecture and cybersecurity." %}</p>
       <a class="mt-5 inline-flex items-center gap-2 rounded-md bg-gradient-to-br from-summit-700 via-summit-600 to-aurora-700 px-4 py-2 text-white text-sm font-semibold shadow-sm transition hover:shadow-[0_8px_24px_-12px_rgba(0,217,255,0.55)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aurora-300 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900"
          href="{% url 'newsletter-subscribe' %}">
-        Subscribe to the newsletter
+        {% translate "Subscribe to the newsletter" %}
       </a>
     </div>
   </div>
 
   <div class="border-t border-white/5">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-slate-400">
-      <p>&copy; {% now "Y" %} {{ SITE_NAME }}. All rights reserved.</p>
+      <p>&copy; {% now "Y" %} {{ SITE_NAME }}. {% translate "All rights reserved." %}</p>
       <p class="flex flex-wrap items-center gap-2">
-        <a class="transition-colors hover:text-white" href="{% url 'sitemap' %}">Sitemap</a>
+        <a class="transition-colors hover:text-white" href="{% url 'sitemap' %}">{% translate "Sitemap" %}</a>
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
         <a class="transition-colors hover:text-white" href="{% url 'blog-feed' %}">RSS</a>
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
-        <a class="transition-colors hover:text-white" href="{% url 'privacy' %}">Privacy</a>
+        <a class="transition-colors hover:text-white" href="{% url 'privacy' %}">{% translate "Privacy" %}</a>
         {% if GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or BING_UET_TAG_ID or LINKEDIN_PARTNER_ID %}
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
-        <button type="button" data-consent-open class="transition-colors hover:text-white">Cookie settings</button>
+        <button type="button" data-consent-open class="transition-colors hover:text-white">{% translate "Cookie settings" %}</button>
         {% endif %}
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
-        <a class="transition-colors hover:text-white" href="{% url 'terms' %}">Terms of Service</a>
+        <a class="transition-colors hover:text-white" href="{% url 'terms' %}">{% translate "Terms of Service" %}</a>
       </p>
     </div>
   </div>

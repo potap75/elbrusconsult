@@ -195,6 +195,28 @@ configured, so the call site doesn't need to guard.
 
 ---
 
+### German site (`/de/`)
+
+- English stays at the root, German is the same path under `/de/`. The language
+  comes only from the URL: no redirects by browser language.
+- `GERMAN_SITE_LIVE=False` (default) keeps `/de/` reachable for review but
+  noindex, out of the sitemap and linked from no English page. **Only switch it
+  on with the owner's explicit go-ahead.**
+- Interface text: `{% translate %}` / `gettext`, German in
+  `backend/locale/de/LC_MESSAGES/django.po`. After editing it run
+  `python manage.py compile_translations` and commit the `.mo` too (gettext is
+  not needed). `test_german.py` fails on missing or stale translations.
+- Database text: `<field>_de` columns, shown with `{{ obj|tr:"field" }}`. The
+  starting text is in `core/german_content.py` and only fills blank fields.
+- A blog post appears in German only once its German title and body are filled.
+- Privacy, terms and ads-engine are English only.
+- Booking calendar text is in `frontend/scheduling-island/src/i18n.ts` (typed, so
+  a missing key fails the build). The page passes `data-locale` and the `/de/` API
+  addresses; the API answers in the language of its address.
+- `ContactMessage`, `Subscriber` and `Booking` store `language`. Customer emails
+  use it, whoever triggers them; staff emails are always English. German booking
+  emails are in `templates/scheduling/emails/de/`: change both folders together.
+
 ## Local development
 
 ### Prereqs

@@ -2,18 +2,20 @@ from __future__ import annotations
 
 from typing import Any
 
-from django.conf import settings
-from django.contrib import messages
-from django.core.mail import EmailMessage
-from django.urls import reverse_lazy
-from django.utils.decorators import method_decorator
-from django.views.generic import FormView, TemplateView
-from django_ratelimit.decorators import ratelimit
-
 from core.attribution import get_attribution_snapshot
+from core.i18n import current_language
 from core.net import get_client_ip
 from core.schema import breadcrumb_schema
 from core.seo import SeoMixin
+from django.conf import settings
+from django.contrib import messages
+from django.core.mail import EmailMessage
+from django.urls import reverse, reverse_lazy
+from django.utils.decorators import method_decorator
+from django.utils.translation import gettext
+from django.utils.translation import gettext_lazy as _
+from django.views.generic import FormView, TemplateView
+from django_ratelimit.decorators import ratelimit
 
 from .forms import ContactForm
 
@@ -26,8 +28,8 @@ class ContactView(SeoMixin, FormView):
     template_name = "contact/contact.html"
     form_class = ContactForm
     success_url = reverse_lazy("contact-thanks")
-    seo_title = "Contact"
-    seo_description = (
+    seo_title = _("Contact")
+    seo_description = _(
         "Get in touch with Elbrus Cloud about cloud architecture, cybersecurity "
         "consulting, risk assessments, and incident response."
     )
@@ -37,6 +39,7 @@ class ContactView(SeoMixin, FormView):
         instance.ip_address = get_client_ip(self.request)
         instance.user_agent = self.request.META.get("HTTP_USER_AGENT", "")[:500]
         instance.attribution = get_attribution_snapshot(self.request)
+        instance.language = current_language()
         instance.save()
 
         try:
@@ -47,6 +50,7 @@ class ContactView(SeoMixin, FormView):
                 f"Email:   {instance.email}\n"
                 f"Company: {instance.company or '-'}\n"
                 f"Subject: {instance.subject or '-'}\n"
+                f"Language: {instance.get_language_display()}\n"
                 f"---\n"
                 f"{instance.message}\n"
             )
@@ -61,13 +65,15 @@ class ContactView(SeoMixin, FormView):
         except Exception:  # noqa: BLE001
             pass
 
-        messages.success(self.request, "Thanks - we will be in touch shortly.")
+        messages.success(
+            self.request, gettext("Thanks - we will be in touch shortly.")
+        )
         return super().form_valid(form)
 
     def get_breadcrumbs(self) -> list[dict[str, str]]:
         return [
-            {"name": "Home", "url": "/"},
-            {"name": "Contact", "url": "/contact/"},
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("Contact"), "url": reverse("contact")},
         ]
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
@@ -76,7 +82,7 @@ class ContactView(SeoMixin, FormView):
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
             "name": settings.SITE_NAME,
-            "description": settings.SITE_TAGLINE,
+            "description": gettext(settings.SITE_TAGLINE),
             "url": settings.SITE_URL,
             "email": settings.INFO_EMAIL,
         }
@@ -88,8 +94,8 @@ class ContactView(SeoMixin, FormView):
 
 class ContactThanksView(SeoMixin, TemplateView):
     template_name = "contact/thanks.html"
-    seo_title = "Thanks for reaching out"
-    seo_description = "Your message was received. We will reply soon."
+    seo_title = _("Thanks for reaching out")
+    seo_description = _("Your message was received. We will reply soon.")
     seo_robots = "noindex,follow"
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:

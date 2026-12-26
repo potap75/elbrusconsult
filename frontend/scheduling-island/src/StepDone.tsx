@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import type { AppointmentType } from "./types";
-import { formatLongDate, formatTime } from "./dateUtils";
+import { formatDateAndTime } from "./dateUtils";
+import { t } from "./i18n";
 
 type Props = {
   appointmentType: AppointmentType;
@@ -49,19 +50,19 @@ export function StepDone({
   return (
     <div className="rounded-lg border border-summit-300 bg-summit-50 p-6 text-summit-900">
       <h2 className="text-xl font-semibold">
-        {isReschedule ? "Booking moved." : "You're booked."}
+        {isReschedule ? t.moved : t.booked}
       </h2>
       <p className="mt-2">
-        <strong>{appointmentType.name}</strong> on{" "}
-        {formatLongDate(slot, timezone)} at {formatTime(slot, timezone)} ({timezone}).
+        <strong>{appointmentType.name}</strong>{" "}
+        {t.bookedFor(`${formatDateAndTime(slot, timezone)} (${timezone})`)}
       </p>
       <p className="mt-2">
-        A confirmation email with a calendar invite is on its way.
+        {t.emailOnItsWay}
       </p>
       <p className="mt-4">
-        Need to make a change?{" "}
+        {t.needChange}{" "}
         <a className="underline font-medium" href={manageUrl}>
-          Manage your booking
+          {t.manageLink}
         </a>
         .
       </p>

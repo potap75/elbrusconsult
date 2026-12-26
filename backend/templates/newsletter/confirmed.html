@@ -1,7 +1,11 @@
 {% extends "base.html" %}
+{% load i18n %}
 
 {% block content %}
   {% url 'blog-list' as blog_url %}
   {% url 'home' as home_url %}
-  {% include "partials/_status_card.html" with status_icon="check-circle" status_eyebrow="Subscription confirmed" status_heading="You're in." status_lead="Thanks, "|add:subscriber.email|add:" — your subscription is confirmed. The first issue will land in your inbox soon." status_primary_cta_label="Read the blog" status_primary_cta_url=blog_url status_secondary_cta_label="Back to home" status_secondary_cta_url=home_url %}
+  {% autoescape off %}{% blocktranslate trimmed asvar lead with email=subscriber.email %}
+    Thanks, {{ email }} — your subscription is confirmed. The first issue will land in your inbox soon.
+  {% endblocktranslate %}{% endautoescape %}
+  {% include "partials/_status_card.html" with status_icon="check-circle" status_eyebrow=_("Subscription confirmed") status_heading=_("You're in.") status_lead=lead status_primary_cta_label=_("Read the blog") status_primary_cta_url=blog_url status_secondary_cta_label=_("Back to home") status_secondary_cta_url=home_url %}
 {% endblock %}
