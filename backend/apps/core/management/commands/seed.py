@@ -17,6 +17,50 @@ from scheduling.models import AppointmentType, AvailabilityRule
 
 SERVICES = [
     {
+        "name": "CloudStart",
+        "tagline": "A governed Azure foundation in a day. You approve every change.",
+        "summary": (
+            "CloudStart designs, builds, and manages a secure Azure landing zone for "
+            "small and mid-sized businesses. You see each change before it is applied, "
+            "and you own everything we build."
+        ),
+        "icon": "server-stack",
+        "order": 40,
+        "is_featured": False,
+        "meta_description": (
+            "CloudStart builds and manages a secure Azure landing zone for small and "
+            "mid-sized businesses. Clear pricing, no lock-in."
+        ),
+        "body_markdown": (
+            "## What you get\n\n"
+            "- **A secure Azure foundation.** A landing zone designed for your "
+            "business and written as Terraform code.\n"
+            "- **Approval before every change.** Our platform proposes a plan. "
+            "Nothing is applied until you sign off.\n"
+            "- **One dashboard.** See cloud costs and resource health in one place.\n"
+            "- **No lock-in.** The Azure subscription, the code, and the "
+            "documentation are yours, and they stay yours if you leave.\n\n"
+            "## Pricing\n\n"
+            "You pay Microsoft directly for Azure. Our fees are separate:\n\n"
+            "- **Onboarding:** $1,500 once per landing zone.\n"
+            "- **Practitioner:** $99 per month for one landing zone, with one "
+            "architecture change per month and email support within two business days.\n"
+            "- **Leader:** $299 per month for up to five landing zones, with "
+            "unlimited architecture changes, next-business-day email support, and a "
+            "quarterly architecture review.\n"
+            "- **Managed spend fee, both plans:** 12% of the first $5,000 of monthly "
+            "Azure spend, 8% of the next $20,000, and 5% above $25,000.\n\n"
+            "For example, a business spending $2,000 a month on Azure pays us $339 a "
+            "month on the Practitioner plan.\n\n"
+            "## When this fits\n\n"
+            "- A customer or investor is asking about your cloud security.\n"
+            "- Your servers are due for replacement and you want to move to Azure.\n"
+            "- Your current provider's invoices or documentation are unclear.\n\n"
+            "Not sure what needs fixing first? Start with a [risk "
+            "assessment](/services/risk/)."
+        ),
+    },
+    {
         "name": "Cloud Transformation",
         "tagline": "One managed network. One team. Always watching.",
         "summary": (
@@ -26,8 +70,8 @@ SERVICES = [
             "enterprise-sized IT department."
         ),
         "icon": "cloud",
-        "order": 5,
-        "is_featured": True,
+        "order": 50,
+        "is_featured": False,
         "body_markdown": (
             "## Why centralize?\n\n"
             "When every laptop, server, and SaaS account lives on its own little "
@@ -97,8 +141,8 @@ SERVICES = [
             "have exactly the access they need."
         ),
         "icon": "key",
-        "order": 20,
-        "is_featured": True,
+        "order": 60,
+        "is_featured": False,
         "body_markdown": (
             "## Capabilities\n\n"
             "- SSO and federated identity design (Entra ID, Okta, Auth0).\n"
@@ -116,7 +160,7 @@ SERVICES = [
             "without grinding the business to a halt."
         ),
         "icon": "adjustments-horizontal",
-        "order": 30,
+        "order": 20,
         "is_featured": True,
         "body_markdown": (
             "We focus on controls that work in your environment, not generic checklists. "
@@ -131,7 +175,7 @@ SERVICES = [
             "and minimize your attack surface with a steady cadence of testing."
         ),
         "icon": "beaker",
-        "order": 40,
+        "order": 30,
         "is_featured": True,
         "body_markdown": (
             "## Engagements\n\n"
@@ -149,7 +193,7 @@ SERVICES = [
             "alerting design, and reporting that surfaces real issues without alert fatigue."
         ),
         "icon": "magnifying-glass",
-        "order": 50,
+        "order": 80,
         "is_featured": False,
         "body_markdown": (
             "Detection engineering is the work of turning your environment into a sensor. "
@@ -164,7 +208,7 @@ SERVICES = [
             "transfer the knowledge your team needs to operate after the engagement ends."
         ),
         "icon": "finger-print",
-        "order": 60,
+        "order": 90,
         "is_featured": False,
         "body_markdown": (
             "## Deliverables\n\n"
@@ -181,7 +225,7 @@ SERVICES = [
             "the lasting damage to your operations and reputation is contained."
         ),
         "icon": "arrow-path",
-        "order": 70,
+        "order": 100,
         "is_featured": False,
         "body_markdown": (
             "Recovery is the part most plans get wrong. We pressure-test yours."
@@ -195,8 +239,8 @@ SERVICES = [
             "of security tools into CI/CD, threat modeling, and developer training."
         ),
         "icon": "code-bracket",
-        "order": 80,
-        "is_featured": True,
+        "order": 70,
+        "is_featured": False,
         "body_markdown": (
             "## Programs we run\n\n"
             "- Secure SDLC design and rollout.\n"
@@ -236,9 +280,9 @@ APPOINTMENT_TYPES = [
 ]
 
 
-WEEKDAY_AVAILABILITY = [0, 1, 2, 3, 4]  # Mon-Fri
-DEFAULT_WORK_START = time(9, 0)
-DEFAULT_WORK_END = time(17, 0)
+WEEKDAY_AVAILABILITY = [0, 1, 2, 3, 4, 5, 6]  # Every day
+DEFAULT_WORK_START = time(7, 0)
+DEFAULT_WORK_END = time(21, 0)
 
 
 SAMPLE_POST = {
@@ -295,6 +339,7 @@ class Command(BaseCommand):
                     "icon": payload["icon"],
                     "order": payload["order"],
                     "is_featured": payload["is_featured"],
+                    "meta_description": payload.get("meta_description", ""),
                     "is_published": True,
                 },
             )
