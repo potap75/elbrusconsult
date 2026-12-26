@@ -43,12 +43,16 @@
   <div class="border-t border-white/5">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 text-xs flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-slate-400">
       <p>&copy; {% now "Y" %} {{ SITE_NAME }}. All rights reserved.</p>
-      <p class="flex items-center gap-2">
+      <p class="flex flex-wrap items-center gap-2">
         <a class="transition-colors hover:text-white" href="{% url 'sitemap' %}">Sitemap</a>
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
         <a class="transition-colors hover:text-white" href="{% url 'blog-feed' %}">RSS</a>
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
         <a class="transition-colors hover:text-white" href="{% url 'privacy' %}">Privacy</a>
+        {% if GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or BING_UET_TAG_ID or LINKEDIN_PARTNER_ID %}
+        <span aria-hidden="true" class="text-slate-600">&middot;</span>
+        <button type="button" data-consent-open class="transition-colors hover:text-white">Cookie settings</button>
+        {% endif %}
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
         <a class="transition-colors hover:text-white" href="{% url 'terms' %}">Terms of Service</a>
       </p>

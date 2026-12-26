@@ -1,16 +1,14 @@
 /* Minimal first-party consent banner wired to Google Consent Mode v2.
  *
  * Storage:
- *   localStorage["elb_consent"] = "granted" | "denied"  (no expiry; user
- *   re-resets by clearing site data)
+ *   localStorage["elb_consent"] = "granted" | "denied"  (no expiry; the
+ *   visitor changes it through any [data-consent-open] "Cookie settings" button)
+ *   Cookie elb_consent mirrors it so AttributionMiddleware can tell, server
+ *   side, whether it may store campaign parameters. Remembering the choice
+ *   itself is strictly necessary, so the mirror needs no consent.
  *
  * Events we push to dataLayer so GTM can react:
  *   { event: "consent_decision", consent_state: "granted" | "denied" }
- *
- * Why localStorage and not a cookie: this is purely a UI signal -- the
- * server doesn't need to read it, and a cookie would itself need consent
- * under some interpretations of ePrivacy. localStorage for a non-tracking
- * value (the literal string "granted" / "denied") is universally accepted.
  */
 (function () {
   "use strict";
@@ -33,6 +31,53 @@
     } catch (e) {
       /* ignore -- private mode, quota, etc. */
     }
+  }
+
+  function readCookie(name) {
+    var match = document.cookie.match(new RegExp("(?:^|; )" + name + "=([^;]*)"));
+    return match ? match[1] : null;
+  }
+
+  // Mirror the decision into a cookie. When that newly grants consent on an ad
+  // landing page, re-request the URL so the server can store its parameters.
+  function syncConsentCookie(state) {
+    var changed = readCookie(STORAGE_KEY) !== state;
+    document.cookie =
+      STORAGE_KEY + "=" + state + "; Path=/; Max-Age=31536000; SameSite=Lax" +
+      (window.location.protocol === "https:" ? "; Secure" : "");
+    if (
+      changed &&
+      state === GRANTED &&
+      /[?&](utm_\w+|gclid|gbraid|wbraid|fbclid|li_fat_id|msclkid|ttclid)=/.test(
+        window.location.search
+      )
+    ) {
+      window
+        .fetch(window.location.href, {
+          method: "HEAD",
+          credentials: "same-origin",
+          keepalive: true,
+          referrerPolicy: "no-referrer", // our own URL is not a traffic source
+        })
+        .catch(function () { /* attribution is best-effort */ });
+    }
+  }
+
+  // Delete the first-party cookies vendor tags set on our domain. They may sit
+  // on the host or on a parent domain, so expire both.
+  function clearVendorCookies() {
+    var labels = window.location.hostname.split(".");
+    document.cookie.split("; ").forEach(function (pair) {
+      var name = pair.split("=")[0];
+      if (!/^(_ga|_gid|_gcl_|_gac_|_clck|_clsk|_uet|_fbp|_fbc|_ttp|_tt_|li_)/.test(name)) {
+        return;
+      }
+      var expired = name + "=; Path=/; Max-Age=0";
+      document.cookie = expired;
+      for (var i = 0; i < labels.length - 1; i++) {
+        document.cookie = expired + "; Domain=" + labels.slice(i).join(".");
+      }
+    });
   }
 
   function pushUetConsent(state) {
@@ -106,14 +151,24 @@
     if (decision === GRANTED || decision === DENIED) {
       // Visitor decided previously; re-apply on every load so Consent Mode
       // is in the right state before any tag fires inside GTM.
+      syncConsentCookie(decision);
+      if (decision === DENIED) {
+        clearVendorCookies();
+      }
       pushConsentUpdate(decision);
-      return;
+    } else {
+      // No decision on file: show the banner. We rely on the server-rendered
+      // `hidden` attribute keeping the banner off-screen during initial paint
+      // so it can't cause CLS.
+      show(banner);
     }
 
-    // No decision on file: show the banner. We rely on the server-rendered
-    // `hidden` attribute keeping the banner off-screen during initial paint
-    // so it can't cause CLS.
-    show(banner);
+    document.querySelectorAll("[data-consent-open]").forEach(function (opener) {
+      opener.addEventListener("click", function () {
+        show(banner);
+        banner.querySelector("[data-consent-action]").focus();
+      });
+    });
 
     banner.addEventListener("click", function (event) {
       var target = event.target;
@@ -125,9 +180,22 @@
         return;
       }
       var state = action === "accept" ? GRANTED : DENIED;
-      writeDecision(state);
-      pushConsentUpdate(state);
+      var previous = decision;
+      decision = state;
       hide(banner);
+      if (state === previous) {
+        return;
+      }
+      writeDecision(state);
+      syncConsentCookie(state);
+      pushConsentUpdate(state);
+      if (state === DENIED) {
+        clearVendorCookies();
+        if (previous === GRANTED) {
+          // Tags already running can't be unloaded; start a clean page.
+          window.location.reload();
+        }
+      }
     });
   });
 })();

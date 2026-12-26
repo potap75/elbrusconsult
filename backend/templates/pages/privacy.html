@@ -28,7 +28,7 @@
         <ul>
           <li><strong>Server logs.</strong> Standard web-server data such as IP address, browser type, pages viewed, and timestamps.</li>
           <li><strong>Analytics and marketing cookies.</strong> If you accept cookies, we use Google Tag Manager and related tools to measure traffic and campaign performance. We do not load non-essential tags until you consent.</li>
-          <li><strong>Attribution parameters.</strong> UTM campaign tags and paid-channel click identifiers (for example <code>gclid</code>, <code>fbclid</code>) may be stored in first-party cookies so we can understand which campaigns led to a visit or conversion. These values are not shared with other visitors.</li>
+          <li><strong>Attribution parameters.</strong> UTM campaign tags and paid-channel click identifiers (for example <code>gclid</code>, <code>fbclid</code>) are stored in first-party cookies only if you accept cookies, so we can understand which campaigns led to a visit or conversion. These values are not shared with other visitors.</li>
         </ul>
 
         <h3>When you submit a form</h3>
@@ -67,14 +67,17 @@
         <h2>Cookies and consent</h2>
         <p>
           On your first visit we ask whether to accept analytics and advertising cookies. You can
-          change your mind by clearing site data in your browser or contacting us. Essential cookies
-          required for security (for example CSRF protection) are always used.
+          change your mind at any time with {% if GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or BING_UET_TAG_ID or LINKEDIN_PARTNER_ID %}<button type="button" data-consent-open class="font-medium underline">Cookie settings</button>{% else %}&ldquo;Cookie settings&rdquo;{% endif %},
+          also linked at the bottom of every page. If you decline after accepting, we stop loading
+          these tools and delete the analytics and advertising cookies they set on our site.
+          Essential cookies, which remember your cookie choice and provide security (for example
+          CSRF protection), are always used.
         </p>
         <p>Third-party services that may receive data when you consent include:</p>
         <ul>
           <li>Google Tag Manager / Google Analytics</li>
           <li>Google Ads (conversion measurement)</li>
-          <li>LinkedIn, Meta, Microsoft Bing, and TikTok (when configured for campaign measurement)</li>
+          <li>LinkedIn, Meta, Microsoft Bing and Clarity, and TikTok (when configured for campaign measurement)</li>
         </ul>
 
         <h2>Retention</h2>
@@ -88,7 +91,7 @@
         <ul>
           <li><strong>Newsletter.</strong> Every message includes an unsubscribe link.</li>
           <li><strong>Access / deletion.</strong> Email <a href="mailto:{{ INFO_EMAIL }}">{{ INFO_EMAIL }}</a> with your request.</li>
-          <li><strong>Cookies.</strong> Use the consent banner or your browser settings to limit tracking.</li>
+          <li><strong>Cookies.</strong> Use &ldquo;Cookie settings&rdquo; at the bottom of any page, or your browser settings, to limit tracking.</li>
         </ul>
 
         <h2>Security</h2>
