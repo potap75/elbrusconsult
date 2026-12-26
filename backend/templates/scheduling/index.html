@@ -8,9 +8,11 @@
     <div class="topographic-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
 
     <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-      {# Anchor for the React island. The card-glass wrapper styles the
-         server-rendered skeleton/fallback; the island itself replaces the
-         skeleton with its own UI on mount. #}
+      {% comment %}
+        Anchor for the React island. The card-glass wrapper styles the
+        server-rendered skeleton/fallback; the island itself replaces the
+        skeleton with its own UI on mount.
+      {% endcomment %}
       <div id="schedule-root"
            class="card-glass relative p-2"
            data-appointment-types-url="{{ appointment_types_endpoint }}"

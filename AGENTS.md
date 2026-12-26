@@ -36,9 +36,11 @@ truth for ALL marketing tags in production. GA4, Google Ads, LinkedIn
 Insight, Meta Pixel, Microsoft UET, and TikTok Pixel are configured INSIDE
 the GTM container, not as separate `<script>` tags in this repo. Direct
 GA4 is supported as a fallback for environments that don't run GTM.
-Google Consent Mode v2 is wired in front of every tag with a default-deny
-posture (the `partials/_consent_banner.html` updates state on user
-acceptance). Every tag is gated on its env var being set: a deploy that
+No vendor script is requested until the visitor accepts the banner: every
+loader in `partials/_analytics_head.html` (GTM, GA4, UET, LinkedIn) is
+wrapped in `elbrusOnConsent(...)`, and `consent.js` releases them on
+acceptance. Wrap any new loader the same way. Google Consent Mode v2 is also
+wired in front with a default-deny posture. Every tag is gated on its env var being set: a deploy that
 forgets to set `GTM_CONTAINER_ID` emits ZERO third-party requests.
 The GTM container itself is versioned in this repo at
 `infra/gtm/elbruscloud-container-v1.json`. Treat that file as the source

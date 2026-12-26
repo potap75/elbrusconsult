@@ -5,7 +5,10 @@ of settings combinations and assert the right markup is or isn't emitted.
 """
 from __future__ import annotations
 
+import re
+
 import pytest
+from django.conf import settings
 from django.test import Client, override_settings
 from django.urls import reverse
 
@@ -39,8 +42,8 @@ def test_gtm_loader_renders_when_container_id_set():
 
     assert "GTM-TEST123" in body
     assert "googletagmanager.com/gtm.js" in body
-    # noscript fallback iframe for JS-disabled visitors.
-    assert "googletagmanager.com/ns.html?id=GTM-TEST123" in body
+    # No noscript iframe: visitors without JS cannot accept the banner.
+    assert "googletagmanager.com/ns.html" not in body
     # Consent Mode v2 default must precede GTM so the container sees it on
     # first tick. Look for the consent default call.
     assert 'gtag("consent", "default"' in body
@@ -138,8 +141,7 @@ def test_linkedin_insight_loader_renders_with_consent_gate():
     assert "9255234" in body
     assert "_linkedin_data_partner_ids" in body
     assert "snap.licdn.com/li.lms-analytics/insight.min.js" in body
-    assert "elbrusLoadLinkedInInsight" in body
-    assert 'localStorage.getItem("elb_consent") === "granted"' in body
+    assert "elbrusOnConsent(function" in body
     assert 'id="elbrus-consent"' in body
 
 
@@ -170,7 +172,7 @@ def test_stored_consent_grant_is_restored_before_gtm_loads():
     response = client.get(reverse("home"))
     body = response.content.decode("utf-8")
 
-    restore_idx = body.index('window.localStorage.getItem("elb_consent")')
+    restore_idx = body.index('window.localStorage.getItem("elb_consent") === "granted"')
     gtm_loader_idx = body.index("googletagmanager.com/gtm.js")
     assert restore_idx < gtm_loader_idx
     restore_block = body[restore_idx : restore_idx + 400]
@@ -189,3 +191,51 @@ def test_contact_thanks_page_pushes_lead_conversion():
 
     assert "contact_form_submit" in body
     assert '"conversion_type":"lead"' in body or "conversion_type" in body
+
+
+@pytest.mark.django_db
+@override_settings(
+    GTM_CONTAINER_ID="GTM-TEST123",
+    GA4_MEASUREMENT_ID="G-TEST",
+    BING_UET_TAG_ID="343256862",
+    LINKEDIN_PARTNER_ID="9255234",
+)
+def test_every_vendor_loader_waits_for_consent():
+    """The privacy notice promises no non-essential tags before consent, so
+    each vendor URL may only appear inside an elbrusOnConsent() callback and
+    never as a <script src> / <iframe src> the browser fetches by itself."""
+    body = Client().get(reverse("home")).content.decode("utf-8")
+    scripts = re.findall(r"<script[^>]*>.*?</script>", body, re.S)
+
+    for url in (
+        "https://www.googletagmanager.com/gtm.js",
+        "https://www.googletagmanager.com/gtag/js",
+        "https://bat.bing.net/bat.js",
+        "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+    ):
+        holders = [s for s in scripts if url in s]
+        assert len(holders) == 1, url
+        assert holders[0].index("elbrusOnConsent(function") < holders[0].index(url)
+        assert f'src="{url}' not in body.replace(f'.src="{url}', "")
+
+    assert "googletagmanager.com/ns.html" not in body
+    assert body.index("w.elbrusOnConsent =") < body.index("elbrusOnConsent(function")
+
+
+@pytest.mark.django_db
+@override_settings(GTM_CONTAINER_ID="GTM-TEST123", CONSENT_DEFAULT_GRANTED=True)
+def test_noscript_gtm_renders_only_with_implied_consent():
+    body = Client().get(reverse("home")).content.decode("utf-8")
+
+    assert "googletagmanager.com/ns.html?id=GTM-TEST123" in body
+
+
+def test_no_multiline_django_comments_in_templates():
+    """{# #} only works on one line; a multi-line one is printed to visitors."""
+    offenders = [
+        f"{path}:{number}"
+        for path in (settings.BACKEND_DIR / "templates").rglob("*.*")
+        for number, line in enumerate(path.read_text("utf-8").splitlines(), 1)
+        if "{#" in re.sub(r"\{#.*?#\}", "", line)
+    ]
+    assert offenders == []

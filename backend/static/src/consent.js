@@ -42,12 +42,15 @@
     });
   }
 
-  function pushLinkedInInsight(state) {
+  // Load the vendor tags held back by the consent gate in
+  // partials/_analytics_head.html. Runs last, so the consent updates are
+  // already queued when each tag starts. Safe to call more than once.
+  function runConsentedTags(state) {
     if (
       state === GRANTED &&
-      typeof window.elbrusLoadLinkedInInsight === "function"
+      typeof window.elbrusRunConsented === "function"
     ) {
-      window.elbrusLoadLinkedInInsight();
+      window.elbrusRunConsented();
     }
   }
 
@@ -59,7 +62,7 @@
         consent_state: state,
       });
       pushUetConsent(state);
-      pushLinkedInInsight(state);
+      runConsentedTags(state);
       return;
     }
     var payload = state === GRANTED
@@ -82,7 +85,7 @@
       consent_state: state,
     });
     pushUetConsent(state);
-    pushLinkedInInsight(state);
+    runConsentedTags(state);
   }
 
   function hide(banner) {
