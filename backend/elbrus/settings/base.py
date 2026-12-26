@@ -66,6 +66,21 @@ INFO_EMAIL = env("INFO_EMAIL", default="info@elbruscloud.com")
 CONTACT_RECIPIENT_EMAIL = env("CONTACT_RECIPIENT_EMAIL", default=INFO_EMAIL)
 SITE_ADVISORY_PHONE = env("SITE_ADVISORY_PHONE", default="+1 (704) 686-8481")
 
+# Company details for the legal notice (Impressum) at /impressum/. These are
+# public facts, so they live here and not in .env. The page returns 404 and the
+# footer link stays hidden until name, address and representative are all set.
+# Use the details exactly as registered; the address must be a street address,
+# not a P.O. box. Rows for the optional details appear only when they are set.
+LEGAL_NOTICE = {
+    "name": "",  # registered name including legal form, e.g. "Example LLC"
+    "address": [],  # one string per line, country last
+    "representative": "",  # full name of the person who acts for the company
+    "phone": "",  # optional; not the paid advisory line
+    "register": "",  # optional, e.g. "North Carolina Secretary of State"
+    "register_number": "",  # optional
+    "vat_id": "",  # optional; EU VAT ID only, never a US EIN
+}
+
 # ----------------------------------------------------------------------------
 # Analytics, Tag Manager & paid channels
 # ----------------------------------------------------------------------------

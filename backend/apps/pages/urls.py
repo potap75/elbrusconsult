@@ -4,6 +4,7 @@ from .views import (
     AboutView,
     AdsEngineView,
     HomeView,
+    LegalNoticeView,
     PrivacyView,
     ServiceDetailView,
     ServiceListView,
@@ -21,6 +22,7 @@ english_only_urlpatterns = [
 urlpatterns = [
     path("", HomeView.as_view(), name="home"),
     path("about/", AboutView.as_view(), name="about"),
+    path("impressum/", LegalNoticeView.as_view(), name="legal-notice"),
     path("services/", ServiceListView.as_view(), name="services-list"),
     path("services/<slug:slug>/", ServiceDetailView.as_view(), name="service-detail"),
 ]

@@ -7,6 +7,8 @@ from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.urls import reverse
 
+from .legal import legal_notice_ready
+
 
 class BilingualSitemap(Sitemap):
     """Lists German pages, with alternates, only once the German site is live."""
@@ -41,7 +43,7 @@ class StaticViewSitemap(BilingualSitemap):
     english_only = {"ads-engine", "privacy", "terms"}
 
     def items(self) -> list[str]:
-        return [
+        names = [
             "home",
             "about",
             "ads-engine",
@@ -53,6 +55,9 @@ class StaticViewSitemap(BilingualSitemap):
             "newsletter-subscribe",
             "schedule",
         ]
+        if legal_notice_ready():
+            names.append("legal-notice")
+        return names
 
     def has_german(self, item: str) -> bool:
         return item not in self.english_only

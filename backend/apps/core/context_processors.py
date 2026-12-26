@@ -5,6 +5,7 @@ from django.conf import settings
 from django.http import HttpRequest
 
 from .i18n import default_og_image, language_context
+from .legal import legal_notice_ready
 from .schema import organization_schema, website_schema
 from .utils import phone_tel_uri
 
@@ -23,6 +24,7 @@ def site_context(request: HttpRequest) -> dict:
         "INFO_EMAIL": settings.INFO_EMAIL,
         "SITE_ADVISORY_PHONE": settings.SITE_ADVISORY_PHONE,
         "SITE_ADVISORY_PHONE_TEL": phone_tel_uri(settings.SITE_ADVISORY_PHONE),
+        "show_legal_notice": legal_notice_ready(),
         "default_canonical_url": canonical_url,
         **language_context(request),
         "organization_schema": organization_schema(),

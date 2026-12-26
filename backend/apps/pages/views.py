@@ -4,6 +4,7 @@ from __future__ import annotations
 from typing import Any
 
 from django.conf import settings
+from django.http import Http404
 from django.shortcuts import get_object_or_404
 from django.urls import reverse
 from django.utils.translation import get_language, gettext
@@ -11,6 +12,7 @@ from django.utils.translation import gettext_lazy as _
 from django.views.generic import DetailView, ListView, TemplateView
 
 from core.i18n import tr
+from core.legal import legal_notice_ready
 from core.sanitize import safe_html
 from core.schema import breadcrumb_schema
 from core.seo import SeoMixin
@@ -54,6 +56,32 @@ class AboutView(SeoMixin, TemplateView):
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
+        context["breadcrumb_schema"] = breadcrumb_schema(self.get_breadcrumbs())
+        return context
+
+
+class LegalNoticeView(SeoMixin, TemplateView):
+    """Provider details (Impressum) expected by visitors from Austria, Germany
+    and Switzerland. Not published until the company details are filled in."""
+
+    template_name = "pages/legal_notice.html"
+    seo_title = _("Legal notice")
+    seo_description = _("Company details and contact information for Elbrus Cloud.")
+
+    def dispatch(self, request, *args: Any, **kwargs: Any):
+        if not legal_notice_ready():
+            raise Http404("LEGAL_NOTICE is incomplete")
+        return super().dispatch(request, *args, **kwargs)
+
+    def get_breadcrumbs(self) -> list[dict[str, str]]:
+        return [
+            {"name": gettext("Home"), "url": reverse("home")},
+            {"name": gettext("Legal notice"), "url": reverse("legal-notice")},
+        ]
+
+    def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
+        context = super().get_context_data(**kwargs)
+        context["legal"] = settings.LEGAL_NOTICE
         context["breadcrumb_schema"] = breadcrumb_schema(self.get_breadcrumbs())
         return context
 
