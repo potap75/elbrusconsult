@@ -1,4 +1,4 @@
-"""The German site under /de/: hidden until GERMAN_SITE_LIVE is switched on."""
+"""The German site under /de/: public, or hidden with GERMAN_SITE_LIVE=False."""
 from __future__ import annotations
 
 import ast
@@ -66,8 +66,13 @@ def live(settings):
     settings.GERMAN_SITE_LIVE = True
 
 
+@pytest.fixture
+def hidden(settings):
+    settings.GERMAN_SITE_LIVE = False
+
+
 @pytest.mark.parametrize("path", PAGES)
-def test_german_pages_are_reachable_but_hidden(seeded_db, path):
+def test_german_pages_are_reachable_but_hidden(seeded_db, hidden, path):
     response, html = _get(f"/de{path}")
     assert response.status_code == 200
     assert '<html lang="de"' in html
@@ -77,7 +82,7 @@ def test_german_pages_are_reachable_but_hidden(seeded_db, path):
 
 
 @pytest.mark.parametrize("path", PAGES)
-def test_english_pages_do_not_mention_the_hidden_site(seeded_db, path):
+def test_english_pages_do_not_mention_the_hidden_site(seeded_db, hidden, path):
     response, html = _get(path, headers={"accept-language": "de-AT,de;q=0.9"})
     assert response.status_code == 200
     assert '<html lang="en"' in html
@@ -85,7 +90,7 @@ def test_english_pages_do_not_mention_the_hidden_site(seeded_db, path):
     assert "X-Robots-Tag" not in response
 
 
-def test_hidden_site_is_not_in_sitemap(seeded_db):
+def test_hidden_site_is_not_in_sitemap(seeded_db, hidden):
     assert "/de/" not in _get("/sitemap.xml")[1]
 
 
