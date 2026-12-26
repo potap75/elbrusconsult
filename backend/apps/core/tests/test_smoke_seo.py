@@ -155,7 +155,7 @@ def test_toptal_badge_renders_on_home_and_about(url_name):
     body = response.content.decode("utf-8")
     assert body.count('<div id=r>') == 1
     assert "TOP 3% TALENT" in body
-    assert "https://use.typekit.net/kmj5qkr.css" in body
+    assert "typekit.net" not in body
     assert "https://www.toptal.com/developers/resume/roman-potapov#ddwn5b" in body
 
 

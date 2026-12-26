@@ -105,6 +105,8 @@ CONSENT_DEFAULT_DENY_REGIONS = env.list(
 ATTRIBUTION_COOKIE_DAYS = env.int("ATTRIBUTION_COOKIE_DAYS", default=90)
 ATTRIBUTION_FIRST_TOUCH_COOKIE = "elb_attr_first"
 ATTRIBUTION_LAST_TOUCH_COOKIE = "elb_attr_last"
+# Mirror of the visitor's banner choice, written by static/src/consent.js.
+CONSENT_COOKIE = "elb_consent"
 
 # ----------------------------------------------------------------------------
 # Scheduling (booking calendar)

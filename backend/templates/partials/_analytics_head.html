@@ -6,13 +6,36 @@
 {% if BING_SITE_VERIFICATION %}<meta name="msvalidate.01" content="{{ BING_SITE_VERIFICATION }}">{% endif %}
 {% endspaceless %}
 
+{% if GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or BING_UET_TAG_ID or LINKEDIN_PARTNER_ID %}
+{# ------------------------------------------------------------------ #}
+{# Consent gate. Every vendor loader below registers itself with      #}
+{# elbrusOnConsent(), which holds it until the visitor has accepted:  #}
+{# on this visit (consent.js calls elbrusRunConsented) or an earlier  #}
+{# one (stored grant). Until then NO third-party tag is requested.    #}
+{# ------------------------------------------------------------------ #}
+<script{% csp_nonce_attr %}>
+  (function (w) {
+    var stored = null;
+    try { stored = w.localStorage.getItem("elb_consent"); } catch (e) { /* storage blocked */ }
+    var allowed = stored === "granted"{% if CONSENT_DEFAULT_GRANTED %} || stored !== "denied"{% endif %};
+    var pending = [];
+    w.elbrusOnConsent = function (load) {
+      if (allowed) { load(); } else { pending.push(load); }
+    };
+    w.elbrusRunConsented = function () {
+      allowed = true;
+      while (pending.length) { pending.shift()(); }
+    };
+  })(window);
+</script>
+{% endif %}
+
 {% if GTM_CONTAINER_ID or GA4_MEASUREMENT_ID %}
 {# ------------------------------------------------------------------ #}
 {# Google Consent Mode v2 — MUST run BEFORE any tag fires.            #}
 {# Defaults every consent signal to denied. The consent banner JS     #}
-{# updates these once the visitor accepts. While denied, GTM/GA4      #}
-{# still load but throttle to cookieless pings used by Google's       #}
-{# conversion modeling.                                                #}
+{# updates these once the visitor accepts, then the loaders below run #}
+{# ("basic" Consent Mode: no cookieless pings before acceptance).     #}
 {# ------------------------------------------------------------------ #}
 <script{% csp_nonce_attr %}>
   window.dataLayer = window.dataLayer || [];
@@ -58,27 +81,36 @@
 {# the GTM container.                                                        #}
 {# ------------------------------------------------------------------ #}
 <script{% csp_nonce_attr %}>
+  elbrusOnConsent(function () {
   (function(w,d,s,l,i,n){w[l]=w[l]||[];w[l].push({"gtm.start":new Date().getTime(),event:"gtm.js"});
   var f=d.getElementsByTagName(s)[0],j=d.createElement(s);
   j.async=true;j.src="https://www.googletagmanager.com/gtm.js?id="+i;
   if(n){j.setAttribute("nonce",n);}
   f.parentNode.insertBefore(j,f);})(window,document,"script","dataLayer","{{ GTM_CONTAINER_ID }}","{{ csp_nonce }}");
+  });
 </script>
 {% endif %}
 {% if GA4_MEASUREMENT_ID %}
-{# GA4 base tag (gtag.js). Loads even when GTM is present: pageviews    #}
+{# GA4 base tag (gtag.js). Used even when GTM is present: pageviews     #}
 {# fire here; GTM handles conversion events only (no duplicate GA4      #}
 {# Configuration tag in the container). Consent Mode runs above.      #}
-<script{% csp_nonce_attr %} src="https://www.googletagmanager.com/gtag/js?id={{ GA4_MEASUREMENT_ID }}" async></script>
 <script{% csp_nonce_attr %}>
-  gtag("js", new Date());
-  gtag("config", "{{ GA4_MEASUREMENT_ID }}", { anonymize_ip: true });
+  elbrusOnConsent(function () {
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id={{ GA4_MEASUREMENT_ID }}";
+    s.setAttribute("nonce", "{{ csp_nonce }}");
+    document.head.appendChild(s);
+    gtag("js", new Date());
+    gtag("config", "{{ GA4_MEASUREMENT_ID }}", { anonymize_ip: true });
+  });
 </script>
 {% endif %}
 
 {% if BING_UET_TAG_ID %}
-{# Microsoft Advertising UET. Consent default precedes bat.js (Microsoft      #}
-{# requirement). Updates flow through consent.js when the banner fires.   #}
+{# Microsoft Advertising UET. bat.js also pulls in Microsoft Clarity, which #}
+{# sets _clck/_clsk cookies, so it must not load before consent. The consent #}
+{# default and grant are queued ahead of bat.js (Microsoft requirement).     #}
 <script{% csp_nonce_attr %}>
   window.uetq = window.uetq || [];
   window.uetq.push("consent", "default", {
@@ -86,6 +118,8 @@
   });
 </script>
 <script{% csp_nonce_attr %}>
+  elbrusOnConsent(function () {
+  window.uetq.push("consent", "update", { ad_storage: "granted" });
   (function (w, d, t, u, o) {
     w[u] = w[u] || [];
     o.ts = new Date().getTime();
@@ -108,19 +142,17 @@
     ti: "{{ BING_UET_TAG_ID }}",
     enableAutoSpaTracking: true
   });
+  });
 </script>
 {% endif %}
 
 {% if LINKEDIN_PARTNER_ID %}
 {# LinkedIn Insight Tag. Partner ID registers without a network call;       #}
-{# insight.min.js loads only after ad consent (default-deny, prior accept, #}
-{# or CONSENT_DEFAULT_GRANTED). Updates flow through consent.js.           #}
+{# insight.min.js loads only after consent.                                #}
 <script{% csp_nonce_attr %}>
   window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
   window._linkedin_data_partner_ids.push("{{ LINKEDIN_PARTNER_ID }}");
-  window.elbrusLoadLinkedInInsight = function () {
-    if (window.elbrusLinkedInLoaded) { return; }
-    window.elbrusLinkedInLoaded = true;
+  elbrusOnConsent(function () {
     if (!window.lintrk) {
       window.lintrk = function (a, b) { window.lintrk.q.push([a, b]); };
       window.lintrk.q = [];
@@ -131,16 +163,7 @@
     b.async = true;
     b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
     s.parentNode.insertBefore(b, s);
-  };
-  {% if CONSENT_DEFAULT_GRANTED %}
-  window.elbrusLoadLinkedInInsight();
-  {% else %}
-  try {
-    if (window.localStorage.getItem("elb_consent") === "granted") {
-      window.elbrusLoadLinkedInInsight();
-    }
-  } catch (e) { /* private mode, storage blocked */ }
-  {% endif %}
+  });
 </script>
 {% endif %}
 
