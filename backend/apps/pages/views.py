@@ -18,17 +18,18 @@ class HomeView(SeoMixin, TemplateView):
     template_name = "pages/home.html"
     seo_title = "Cloud Architecture & Cybersecurity Consulting"
     seo_description = (
-        "Elbrus Cloud delivers expert cloud engineering and cybersecurity "
-        "consulting: risk assessments, identity, controls, testing, detection, "
-        "forensics, recovery, and application security."
+        "Find your security gaps, put the right controls in place, and test that "
+        "they hold. Risk, controls, and testing from senior consultants."
     )
 
     def get_context_data(self, **kwargs: Any) -> dict[str, Any]:
         context = super().get_context_data(**kwargs)
-        context["featured_services"] = Service.objects.filter(
-            is_published=True, is_featured=True
+        published = Service.objects.filter(is_published=True)
+        context["featured_services"] = published.filter(is_featured=True)
+        context["cloudstart"] = published.filter(slug="cloudstart").first()
+        context["other_services"] = published.filter(is_featured=False).exclude(
+            slug="cloudstart"
         )
-        context["all_services"] = Service.objects.filter(is_published=True)
         return context
 
 
@@ -127,8 +128,8 @@ class ServiceListView(SeoMixin, ListView):
     context_object_name = "services"
     seo_title = "Consulting Services"
     seo_description = (
-        "Risk, Access, Controls, Testing, Detection, Forensics, Recovery, and "
-        "Application security services from Elbrus Cloud."
+        "Security risk assessments, controls, and testing from Elbrus Cloud, plus "
+        "CloudStart, our managed Azure foundation for growing businesses."
     )
 
     def get_queryset(self):

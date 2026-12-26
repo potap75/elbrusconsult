@@ -231,7 +231,8 @@ python manage.py runserver             # http://localhost:8000
 - Tailwind watch: `cd backend && npm run watch:css`
 - Island dev server: `cd frontend/scheduling-island && npm run dev`
 - Tests: `cd backend && pytest` (smoke SEO tests + scheduling tests).
-- `python manage.py seed` is idempotent and safe to re-run.
+- `python manage.py seed` is idempotent and safe to re-run. Deploys do not run
+  it, so changes to live services or booking hours also need a data migration.
 
 ### Settings selection
 

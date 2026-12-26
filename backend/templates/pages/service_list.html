@@ -2,7 +2,7 @@
 {% load icons %}
 
 {% block content %}
-  {% include "partials/_page_hero.html" with hero_eyebrow="Services" hero_heading="Consulting services" hero_lead="End-to-end coverage of the security lifecycle, from risk assessment to recovery. Every engagement is tailored to your environment, threat model, and goals." %}
+  {% include "partials/_page_hero.html" with hero_eyebrow="Services" hero_heading="Consulting services" hero_lead="Start with risk, controls, and testing. Add CloudStart when you are ready to move to Azure, and call on us for the rest of the security lifecycle." %}
 
   <section class="relative isolate overflow-hidden bg-slate-50">
     <div class="topographic-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
@@ -32,6 +32,12 @@
           <li class="text-slate-600">Services will be listed here shortly.</li>
         {% endfor %}
       </ul>
+
+      <p class="mt-10 max-w-3xl text-slate-600 leading-relaxed">
+        Already working with us? We also take on custom development for existing clients,
+        such as internal tools, integrations, and automation.
+        <a class="font-semibold text-summit-700 hover:underline" href="{% url 'contact' %}">Tell us what you need.</a>
+      </p>
 
       <aside class="mt-16 card-glass relative flex flex-col gap-4 p-8 lg:p-10 lg:flex-row lg:items-center lg:gap-8"
              data-reveal="card">
