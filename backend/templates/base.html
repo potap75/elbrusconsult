@@ -11,10 +11,9 @@
   {# script so that GTM/GA4 see the default consent state on first tick.   #}
   {% include "partials/_analytics_head.html" %}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  {# Body face (Inter) + display face (Sora) for landing-page headlines. #}
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap">
+  {# Body face (Inter) + display face (Sora), self-hosted; see styles.css. #}
+  <link rel="preload" as="font" type="font/woff2" href="{% static 'fonts/inter-latin.woff2' %}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{% static 'fonts/sora-latin.woff2' %}" crossorigin>
   {# Favicons are direct PNG rasters of the delivered master art so the tab    #}
   {# icon, iOS home-screen icon, OG card mark, and nav header all stay         #}
   {# pixel-faithful to the source. No SVG variant is declared because a hand-  #}

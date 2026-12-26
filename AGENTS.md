@@ -50,7 +50,9 @@ import the JSON via Admin -> Import Container (Merge + Overwrite). See
 `infra/gtm/README.md` for the full import workflow.
 - **Attribution:** `core.middleware.AttributionMiddleware` captures the UTM
 5-tuple plus paid-channel click IDs (`gclid`, `gbraid`, `wbraid`, `fbclid`,
-`li_fat_id`, `msclkid`, `ttclid`) into HttpOnly first/last-touch cookies.
+`li_fat_id`, `msclkid`, `ttclid`) into HttpOnly first/last-touch cookies,
+only once the visitor has accepted the consent banner (the `elb_consent`
+cookie, written by `consent.js`).
 Views call `core.attribution.get_attribution_snapshot(request)` to persist
 the merged snapshot to the `attribution` JSONField on `ContactMessage`,
 `BookingInquiry`, and `Booking`. This enables offline conversion uploads

@@ -9,6 +9,12 @@ from django.test import Client
 from django.urls import reverse
 
 
+def _consented_client() -> Client:
+    client = Client()
+    client.cookies[settings.CONSENT_COOKIE] = "granted"
+    return client
+
+
 # --------------------------------------------------------------------------
 # Middleware: cookie capture
 # --------------------------------------------------------------------------
@@ -16,7 +22,7 @@ from django.urls import reverse
 
 @pytest.mark.django_db
 def test_no_attribution_params_leaves_cookies_alone():
-    client = Client()
+    client = _consented_client()
     response = client.get(reverse("home"))
     assert settings.ATTRIBUTION_FIRST_TOUCH_COOKIE not in response.cookies
     assert settings.ATTRIBUTION_LAST_TOUCH_COOKIE not in response.cookies
@@ -24,7 +30,7 @@ def test_no_attribution_params_leaves_cookies_alone():
 
 @pytest.mark.django_db
 def test_utm_params_set_first_and_last_touch_cookies():
-    client = Client()
+    client = _consented_client()
     response = client.get(
         reverse("home"),
         {
@@ -50,7 +56,7 @@ def test_utm_params_set_first_and_last_touch_cookies():
 
 @pytest.mark.django_db
 def test_first_touch_is_sticky_across_subsequent_ad_clicks():
-    client = Client()
+    client = _consented_client()
     # First ad click: Google
     r1 = client.get(reverse("home"), {"utm_source": "google", "utm_medium": "cpc"})
     first_after_r1 = r1.cookies[settings.ATTRIBUTION_FIRST_TOUCH_COOKIE].value
@@ -76,7 +82,7 @@ def test_first_touch_is_sticky_across_subsequent_ad_clicks():
 @pytest.mark.django_db
 def test_attribution_values_are_sanitized():
     """Hostile querystring values must be stripped to a strict allow-list."""
-    client = Client()
+    client = _consented_client()
     response = client.get(
         reverse("home"),
         {
@@ -96,7 +102,7 @@ def test_attribution_values_are_sanitized():
 @pytest.mark.django_db
 def test_arbitrary_query_keys_are_ignored():
     """Only the recognised attribution keys end up in the snapshot."""
-    client = Client()
+    client = _consented_client()
     response = client.get(
         reverse("home"),
         {"utm_source": "google", "q": "ssh secrets", "email": "a@b.com"},
@@ -109,6 +115,41 @@ def test_arbitrary_query_keys_are_ignored():
     assert last["utm_source"] == "google"
 
 
+@pytest.mark.django_db
+@pytest.mark.parametrize("decision", [None, "denied"])
+def test_nothing_is_captured_without_consent(decision):
+    client = Client()
+    if decision:
+        client.cookies[settings.CONSENT_COOKIE] = decision
+    response = client.get(reverse("home"), {"utm_source": "google", "gclid": "X1"})
+    assert settings.ATTRIBUTION_FIRST_TOUCH_COOKIE not in response.cookies
+    assert settings.ATTRIBUTION_LAST_TOUCH_COOKIE not in response.cookies
+    assert response.wsgi_request.attribution["current"] == {}
+
+
+@pytest.mark.django_db
+def test_declining_deletes_existing_attribution_cookies():
+    client = _consented_client()
+    client.get(reverse("home"), {"utm_source": "google"})
+    client.cookies[settings.CONSENT_COOKIE] = "denied"
+
+    response = client.get(reverse("home"))
+
+    for name in (
+        settings.ATTRIBUTION_FIRST_TOUCH_COOKIE,
+        settings.ATTRIBUTION_LAST_TOUCH_COOKIE,
+    ):
+        assert response.cookies[name]["max-age"] == 0
+    assert response.wsgi_request.attribution["first_touch"] == {}
+
+
+@pytest.mark.django_db
+def test_head_request_captures_attribution():
+    """consent.js sends HEAD to the landing URL right after acceptance."""
+    response = _consented_client().head(reverse("home"), {"gclid": "X1"})
+    assert settings.ATTRIBUTION_FIRST_TOUCH_COOKIE in response.cookies
+
+
 # --------------------------------------------------------------------------
 # Model persistence
 # --------------------------------------------------------------------------
@@ -118,7 +159,7 @@ def test_arbitrary_query_keys_are_ignored():
 def test_contact_form_persists_attribution():
     """A contact submission preceded by an ad click must store the
     attribution snapshot on the model row."""
-    client = Client()
+    client = _consented_client()
     # Ad-click landing
     client.get(
         reverse("home"),
@@ -148,7 +189,7 @@ def test_contact_form_persists_attribution():
 
 @pytest.mark.django_db
 def test_scheduling_inquiry_persists_attribution(seeded_db):
-    client = Client(enforce_csrf_checks=False)
+    client = _consented_client()
     # Ad-click landing
     client.get(
         reverse("schedule"),
@@ -182,7 +223,7 @@ def test_scheduling_inquiry_persists_attribution(seeded_db):
 
 @pytest.mark.django_db
 def test_newsletter_subscribe_persists_attribution():
-    client = Client()
+    client = _consented_client()
     client.get(
         reverse("newsletter-subscribe"),
         {"utm_source": "google", "utm_medium": "cpc", "gclid": "TESTCLICKID-456"},

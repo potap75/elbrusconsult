@@ -239,3 +239,12 @@ def test_no_multiline_django_comments_in_templates():
         if "{#" in re.sub(r"\{#.*?#\}", "", line)
     ]
     assert offenders == []
+
+
+@pytest.mark.django_db
+def test_cookie_settings_link_renders_with_the_banner():
+    assert "data-consent-open" not in Client().get(reverse("home")).content.decode()
+    with override_settings(GTM_CONTAINER_ID="GTM-TEST123"):
+        for name in ("home", "privacy"):
+            body = Client().get(reverse(name)).content.decode("utf-8")
+            assert "data-consent-open" in body

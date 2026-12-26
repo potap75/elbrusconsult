@@ -124,27 +124,6 @@ _FRAME_SRC_VENDORS = (
     "https://bid.g.doubleclick.net",
 )
 
-# Google Fonts CSS is fetched from fonts.googleapis.com (style-src) and the
-# actual .woff2 files from fonts.gstatic.com (font-src). Both endpoints are
-# CORS-friendly and HTTPS-only; they are not user-content surfaces, so the
-# scope here stays narrow.
-#
-# Adobe Fonts (Typekit) backs the Toptal badge partial
-# (templates/partials/_toptal_badge.html): its inline <style> does
-# @import https://use.typekit.net/kmj5qkr.css, which in turn @imports a
-# tracking stylesheet from p.typekit.net and declares proxima-nova
-# @font-face sources on use.typekit.net. Both @imports are governed by
-# style-src; the font binaries by font-src.
-_STYLE_SRC_VENDORS = (
-    "https://fonts.googleapis.com",
-    "https://use.typekit.net",
-    "https://p.typekit.net",
-)
-_FONT_SRC_VENDORS = (
-    "https://fonts.gstatic.com",
-    "https://use.typekit.net",
-)
-
 _PERMISSIONS_POLICY = ", ".join(
     [
         "camera=()",
@@ -176,8 +155,10 @@ def _build_csp(nonce: str, *, strict_dynamic: bool = True) -> str:
     connect_src = " ".join(("'self'", *_CONNECT_SRC_VENDORS))
     img_src = " ".join(("'self'", "data:", *_IMG_SRC_VENDORS))
     frame_src = " ".join(("'self'", *_FRAME_SRC_VENDORS))
-    style_src = " ".join(("'self'", "'unsafe-inline'", *_STYLE_SRC_VENDORS))
-    font_src = " ".join(("'self'", "data:", *_FONT_SRC_VENDORS))
+    # Fonts and styles are self-hosted on purpose: a font CDN would receive
+    # every visitor's IP address before they have made a cookie choice.
+    style_src = "'self' 'unsafe-inline'"
+    font_src = "'self' data:"
 
     return "; ".join(
         [
@@ -312,11 +293,23 @@ def _read_json_cookie(request: HttpRequest, name: str) -> dict | None:
     return data
 
 
+def _has_marketing_consent(request: HttpRequest) -> bool:
+    """True once the visitor accepted the banner (cookie set by consent.js)."""
+    decision = request.COOKIES.get(settings.CONSENT_COOKIE)
+    if decision is None:
+        return settings.CONSENT_DEFAULT_GRANTED
+    return decision == "granted"
+
+
 class AttributionMiddleware:
     """Capture UTM + paid-channel click IDs into first/last-touch cookies.
 
     Behaviour:
 
+    * Nothing is captured, stored or exposed to views without marketing
+      consent. When a visitor accepts on an ad landing page, consent.js
+      re-requests that URL so its parameters are captured then.
+    * If the visitor has declined, existing attribution cookies are deleted.
     * On every request, parse recognised attribution params from the URL.
     * If any are present, write them to ``elb_attr_last`` (a session-length
       cookie overwritten every visit) with a fresh ``landing_page`` and
@@ -337,6 +330,18 @@ class AttributionMiddleware:
         self.get_response = get_response
 
     def __call__(self, request: HttpRequest) -> HttpResponse:
+        if not _has_marketing_consent(request):
+            request.attribution = {"first_touch": {}, "last_touch": {}, "current": {}}
+            response = self.get_response(request)
+            if request.COOKIES.get(settings.CONSENT_COOKIE) is not None:
+                for name in (
+                    settings.ATTRIBUTION_FIRST_TOUCH_COOKIE,
+                    settings.ATTRIBUTION_LAST_TOUCH_COOKIE,
+                ):
+                    if name in request.COOKIES:
+                        response.delete_cookie(name, samesite="Lax")
+            return response
+
         new_attribution = _extract_attribution(request)
 
         # Always make the merged snapshot available to views, even on
