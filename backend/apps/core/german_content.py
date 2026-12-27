@@ -10,7 +10,7 @@ from typing import Any
 SERVICES: dict[str, dict[str, str]] = {
     "Risk": {
         "name_de": "Risikoanalyse",
-        "tagline_de": "Lücken erkennen. Rasch schließen.",
+        "tagline_de": "Lücken mit KI-gestützter Analyse erkennen. Rasch schließen.",
         "summary_de": (
             "Wir ermitteln die Lücken zwischen Ihrem erforderlichen und Ihrem "
             "tatsächlichen Sicherheitsniveau. Sie erhalten einen realistischen "
@@ -20,6 +20,8 @@ SERVICES: dict[str, dict[str, str]] = {
         "body_markdown_de": (
             "## Das erhalten Sie\n\n"
             "- Eine Bewertung des Ist-Zustands mit Blick auf Ihre wichtigsten Werte.\n"
+            "- Eine Sicherheitsprüfung der KI-Werkzeuge und KI-Systeme, die Sie "
+            "einsetzen.\n"
             "- Ein Zielbild, abgestimmt auf NIST CSF, ISO 27001 und CIS Controls.\n"
             "- Einen Maßnahmenplan mit Aufwand, Zuständigkeit und Wirkung für jeden "
             "Punkt.\n\n"
@@ -31,7 +33,9 @@ SERVICES: dict[str, dict[str, str]] = {
     },
     "Controls": {
         "name_de": "Sicherheitsmaßnahmen",
-        "tagline_de": "Maßgeschneiderte Richtlinien, echter Schutz.",
+        "tagline_de": (
+            "Maßgeschneiderte Richtlinien, KI-gestützt entwickelt. Echter Schutz."
+        ),
         "summary_de": (
             "Wir schützen Ihre Daten mit Richtlinien und Maßnahmen, die auf Ihr "
             "Unternehmen zugeschnitten sind. Sie verhindern Angriffe, ohne den "
@@ -40,12 +44,16 @@ SERVICES: dict[str, dict[str, str]] = {
         "body_markdown_de": (
             "Wir setzen auf Maßnahmen, die in Ihrer Umgebung funktionieren, nicht auf "
             "allgemeine Checklisten. Sie erhalten konkrete Konfigurationen, "
-            "Handlungsanleitungen und klare Zuständigkeiten."
+            "Handlungsanleitungen und klare Zuständigkeiten.\n\n"
+            "Dazu gehört auch KI-Sicherheit: Regeln und Schutzmaßnahmen für die "
+            "KI-Werkzeuge Ihres Teams und die Daten, auf die sie zugreifen können."
         ),
     },
     "Testing": {
         "name_de": "Sicherheitstests",
-        "tagline_de": "Schwachstellen finden, bevor es andere tun.",
+        "tagline_de": (
+            "KI-gestützte Tests. Schwachstellen finden, bevor es andere tun."
+        ),
         "summary_de": (
             "Wir finden, beheben und dokumentieren Schwachstellen. Mit regelmäßigen "
             "Tests setzen wir Prioritäten und verkleinern Ihre Angriffsfläche."
@@ -55,29 +63,31 @@ SERVICES: dict[str, dict[str, str]] = {
             "- Externe und interne Penetrationstests.\n"
             "- Prüfung der Cloud-Konfiguration (AWS, Azure, GCP).\n"
             "- Sicherheitstests für Anwendungen (SAST/DAST/SCA).\n"
+            "- Sicherheitstests für Chatbots, KI-Assistenten und andere KI-Systeme.\n"
             "- Planübungen für den Ernstfall."
         ),
     },
     "CloudStart": {
         "name_de": "CloudStart",
         "tagline_de": (
-            "Eine geregelte Azure-Umgebung an einem Tag. Sie geben jede Änderung frei."
+            "KI-gestützter Azure-Aufbau: eine geregelte Umgebung an einem Tag. Sie "
+            "geben jede Änderung frei."
         ),
         "summary_de": (
-            "CloudStart plant, baut und verwaltet eine sichere Azure Landing Zone für "
-            "kleine und mittlere Unternehmen. Sie sehen jede Änderung, bevor sie "
+            "CloudStart plant, baut und verwaltet KI-gestützt eine sichere Azure "
+            "Landing Zone für kleine und mittlere Unternehmen. Sie sehen jede Änderung, bevor sie "
             "umgesetzt wird, und alles, was wir bauen, gehört Ihnen."
         ),
         "meta_description_de": (
-            "CloudStart baut und verwaltet eine sichere Azure Landing Zone für kleine "
-            "und mittlere Unternehmen. Klare Preise, keine Bindung an uns."
+            "CloudStart baut und verwaltet KI-gestützt eine sichere Azure Landing Zone "
+            "für kleine und mittlere Unternehmen. Klare Preise, keine Bindung an uns."
         ),
         "body_markdown_de": (
             "## Das erhalten Sie\n\n"
             "- **Eine sichere Azure-Umgebung.** Eine Landing Zone, geplant für Ihr "
             "Unternehmen und als Terraform-Code geschrieben.\n"
-            "- **Freigabe vor jeder Änderung.** Unsere Plattform schlägt einen Plan "
-            "vor. Nichts wird umgesetzt, bevor Sie zustimmen.\n"
+            "- **Freigabe vor jeder Änderung.** Unsere KI-gestützte Plattform "
+            "schlägt einen Plan vor. Nichts wird umgesetzt, bevor Sie zustimmen.\n"
             "- **Eine Übersicht.** Cloud-Kosten und Zustand der Ressourcen an einem "
             "Ort.\n"
             "- **Keine Bindung.** Das Azure-Abonnement, der Code und die Dokumentation "
@@ -106,7 +116,7 @@ SERVICES: dict[str, dict[str, str]] = {
     },
     "Cloud Transformation": {
         "name_de": "Cloud-Transformation",
-        "tagline_de": "Ein verwaltetes Netzwerk. Ein Team. Immer wachsam.",
+        "tagline_de": "Ein verwaltetes Netzwerk. Ein Team. KI-gestützt und immer wachsam.",
         "summary_de": (
             "Wir bringen kleine und mittlere Unternehmen von verstreuten Laptops und "
             "Schatten-IT in ein zentral verwaltetes Cloud-Netzwerk – mit "
@@ -156,7 +166,10 @@ SERVICES: dict[str, dict[str, str]] = {
     },
     "Access": {
         "name_de": "Zugriffsverwaltung",
-        "tagline_de": "Die richtigen Personen, der richtige Zugriff, jederzeit.",
+        "tagline_de": (
+            "KI-gestützte Zugriffsprüfungen. Die richtigen Personen, der richtige "
+            "Zugriff, jederzeit."
+        ),
         "summary_de": (
             "Identitäts- und Zugriffsverwaltung schützt vor Angriffen von außen und von "
             "innen. Wir sorgen dafür, dass nur berechtigte Mitarbeitende genau den "
@@ -172,7 +185,10 @@ SERVICES: dict[str, dict[str, str]] = {
     },
     "Application Security": {
         "name_de": "Anwendungssicherheit",
-        "tagline_de": "Sichere Software, nicht nur schnelle Software.",
+        "tagline_de": (
+            "KI-gestützte Sicherheitsscans. Sichere Software, nicht nur schnelle "
+            "Software."
+        ),
         "summary_de": (
             "Wir sichern Ihre Anwendungen mit Sicherheitsscans, Auswertung der "
             "Ergebnisse, Sicherheitswerkzeugen in CI/CD, Bedrohungsmodellierung und "
@@ -183,13 +199,14 @@ SERVICES: dict[str, dict[str, str]] = {
             "- Aufbau und Einführung eines sicheren Entwicklungsprozesses (Secure "
             "SDLC).\n"
             "- Workshops zur Bedrohungsmodellierung.\n"
+            "- Sicherheitsprüfung von Anwendungen, die KI-Modelle nutzen.\n"
             "- Auswahl und Einbindung von Werkzeugen für SAST, DAST und SCA.\n"
             "- Sicherheitsschulungen, abgestimmt auf Ihre Technologien."
         ),
     },
     "Detection": {
         "name_de": "Angriffserkennung",
-        "tagline_de": "Angriffe früh erkennen. Schneller reagieren.",
+        "tagline_de": "Angriffe früh erkennen, KI-gestützt. Schneller reagieren.",
         "summary_de": (
             "Wir unterstützen Sie dabei, Vorfälle zu entdecken und zu bewältigen: mit "
             "Bedrohungsinformationen, durchdachten Alarmen und Berichten, die echte "
@@ -203,7 +220,7 @@ SERVICES: dict[str, dict[str, str]] = {
     },
     "Forensics": {
         "name_de": "IT-Forensik",
-        "tagline_de": "Untersuchen. Eindämmen. Lernen.",
+        "tagline_de": "KI-gestützte Forensik. Untersuchen. Eindämmen. Lernen.",
         "summary_de": (
             "Wir legen Abläufe für Erstbewertung und Forensik fest, schulen Ihre "
             "Mitarbeitenden und geben das Wissen weiter, das Ihr Team nach dem Projekt "
@@ -221,7 +238,7 @@ SERVICES: dict[str, dict[str, str]] = {
     },
     "Recovery": {
         "name_de": "Wiederherstellung",
-        "tagline_de": "Schnell wieder auf den Beinen.",
+        "tagline_de": "KI-gestützte Notfallplanung. Schnell wieder auf den Beinen.",
         "summary_de": (
             "Wir sorgen für eine geordnete Wiederherstellung nach Sicherheitsvorfällen "
             "und begrenzen den bleibenden Schaden für Betrieb und Ruf."

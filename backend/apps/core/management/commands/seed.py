@@ -23,25 +23,28 @@ from scheduling.models import AppointmentType, AvailabilityRule
 SERVICES = [
     {
         "name": "CloudStart",
-        "tagline": "A governed Azure foundation in a day. You approve every change.",
+        "tagline": (
+            "AI-driven Azure setup: a governed foundation in a day. You approve "
+            "every change."
+        ),
         "summary": (
-            "CloudStart designs, builds, and manages a secure Azure landing zone for "
-            "small and mid-sized businesses. You see each change before it is applied, "
+            "CloudStart is an AI-driven service that designs, builds, and manages a "
+            "secure Azure landing zone for small and mid-sized businesses. You see each change before it is applied, "
             "and you own everything we build."
         ),
         "icon": "server-stack",
         "order": 40,
         "is_featured": False,
         "meta_description": (
-            "CloudStart builds and manages a secure Azure landing zone for small and "
-            "mid-sized businesses. Clear pricing, no lock-in."
+            "CloudStart is an AI-driven service that builds and manages a secure Azure "
+            "landing zone for small and mid-sized businesses. Clear pricing, no lock-in."
         ),
         "body_markdown": (
             "## What you get\n\n"
             "- **A secure Azure foundation.** A landing zone designed for your "
             "business and written as Terraform code.\n"
-            "- **Approval before every change.** Our platform proposes a plan. "
-            "Nothing is applied until you sign off.\n"
+            "- **Approval before every change.** Our AI-driven platform proposes "
+            "a plan. Nothing is applied until you sign off.\n"
             "- **One dashboard.** See cloud costs and resource health in one place.\n"
             "- **No lock-in.** The Azure subscription, the code, and the "
             "documentation are yours, and they stay yours if you leave.\n\n"
@@ -67,7 +70,7 @@ SERVICES = [
     },
     {
         "name": "Cloud Transformation",
-        "tagline": "One managed network. One team. Always watching.",
+        "tagline": "One managed network. One team. AI-enabled and always watching.",
         "summary": (
             "We move small and mid-sized businesses off scattered laptops and shadow "
             "IT and onto a single, centrally-managed cloud network - with 24/7 "
@@ -118,7 +121,7 @@ SERVICES = [
     },
     {
         "name": "Risk",
-        "tagline": "Identify gaps. Close them, fast.",
+        "tagline": "Identify gaps with AI-assisted analysis. Close them, fast.",
         "summary": (
             "We identify gaps between your required and actual security state and "
             "deliver realistic, prioritized remediation plans that you can execute "
@@ -130,6 +133,7 @@ SERVICES = [
         "body_markdown": (
             "## What you get\n\n"
             "- A current-state assessment scoped to your most critical assets.\n"
+            "- A security review of the AI tools and systems you use.\n"
             "- A target-state design aligned with NIST CSF / ISO 27001 / CIS controls.\n"
             "- A remediation roadmap with effort, owner, and impact for every item.\n\n"
             "## When this fits\n\n"
@@ -139,7 +143,10 @@ SERVICES = [
     },
     {
         "name": "Access",
-        "tagline": "The right people, the right access, every time.",
+        "tagline": (
+            "AI-assisted access reviews. The right people, the right access, every "
+            "time."
+        ),
         "summary": (
             "Identity and access management protects against external attackers and "
             "insider threats alike. We help you ensure only authorized employees "
@@ -158,7 +165,7 @@ SERVICES = [
     },
     {
         "name": "Controls",
-        "tagline": "Tailored policies, real protection.",
+        "tagline": "Tailored policies, AI-assisted design, real protection.",
         "summary": (
             "Cybersecurity services help organizations protect data with tailored "
             "policies and controls. We design custom policies that prevent attacks "
@@ -169,12 +176,14 @@ SERVICES = [
         "is_featured": True,
         "body_markdown": (
             "We focus on controls that work in your environment, not generic checklists. "
-            "Expect specific configurations, runbooks, and clear ownership."
+            "Expect specific configurations, runbooks, and clear ownership.\n\n"
+            "This includes AI security: rules and safeguards for the AI tools your "
+            "team uses and the data they can reach."
         ),
     },
     {
         "name": "Testing",
-        "tagline": "Find it before they do.",
+        "tagline": "AI-driven testing. Find it before they do.",
         "summary": (
             "Identify, treat, and report security vulnerabilities. We prioritize threats "
             "and minimize your attack surface with a steady cadence of testing."
@@ -187,12 +196,13 @@ SERVICES = [
             "- External and internal penetration testing.\n"
             "- Cloud configuration reviews (AWS, Azure, GCP).\n"
             "- Application security testing (SAST/DAST/SCA).\n"
+            "- Security testing of chatbots, assistants, and other AI systems.\n"
             "- Tabletop exercises."
         ),
     },
     {
         "name": "Detection",
-        "tagline": "See attacks early. Respond faster.",
+        "tagline": "AI-driven detection. See attacks early. Respond faster.",
         "summary": (
             "We support incident discovery and response, including threat intelligence, "
             "alerting design, and reporting that surfaces real issues without alert fatigue."
@@ -207,7 +217,7 @@ SERVICES = [
     },
     {
         "name": "Forensics",
-        "tagline": "Investigate. Contain. Learn.",
+        "tagline": "AI-assisted forensics. Investigate. Contain. Learn.",
         "summary": (
             "We establish incident triage and forensics procedures, train staff, and "
             "transfer the knowledge your team needs to operate after the engagement ends."
@@ -224,7 +234,7 @@ SERVICES = [
     },
     {
         "name": "Recovery",
-        "tagline": "Bounce back without the bruises.",
+        "tagline": "AI-enabled recovery planning. Bounce back without the bruises.",
         "summary": (
             "Ensure smooth recovery from breaches. We minimize negative impacts so that "
             "the lasting damage to your operations and reputation is contained."
@@ -238,7 +248,10 @@ SERVICES = [
     },
     {
         "name": "Application Security",
-        "tagline": "Ship secure software, not just fast software.",
+        "tagline": (
+            "AI-assisted security scans. Ship secure software, not just fast "
+            "software."
+        ),
         "summary": (
             "Secure your applications through security scans, result analysis, integration "
             "of security tools into CI/CD, threat modeling, and developer training."
@@ -250,6 +263,7 @@ SERVICES = [
             "## Programs we run\n\n"
             "- Secure SDLC design and rollout.\n"
             "- Threat modeling workshops.\n"
+            "- Security reviews of applications that use AI models.\n"
             "- SAST/DAST/SCA tooling selection and integration.\n"
             "- Developer security training tailored to your stack."
         ),
