@@ -49,6 +49,10 @@
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
         <a class="transition-colors hover:text-white" href="{% url 'blog-feed' %}">RSS</a>
         <span aria-hidden="true" class="text-slate-600">&middot;</span>
+        {% if show_legal_notice %}
+        <a class="transition-colors hover:text-white" href="{% url 'legal-notice' %}">{% translate "Legal notice" %}</a>
+        <span aria-hidden="true" class="text-slate-600">&middot;</span>
+        {% endif %}
         <a class="transition-colors hover:text-white" href="{% url 'privacy' %}">{% translate "Privacy" %}</a>
         {% if GTM_CONTAINER_ID or GA4_MEASUREMENT_ID or BING_UET_TAG_ID or LINKEDIN_PARTNER_ID %}
         <span aria-hidden="true" class="text-slate-600">&middot;</span>

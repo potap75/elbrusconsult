@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block content %}
+  {% translate "Legal" as hero_eyebrow %}
+  {% translate "Legal notice" as hero_heading %}
+  {% translate "Who runs this website and how to reach us." as hero_lead %}
+  {% include "partials/_page_hero.html" with hero_size="md" %}
+
+  <section class="relative isolate overflow-hidden bg-slate-50">
+    <div class="topographic-bg pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
+      <article id="legal-notice" class="prose prose-slate max-w-none" data-reveal="card">
+        <h2>{% translate "Website operator and media owner" %}</h2>
+        <address class="not-italic">
+          <strong>{{ legal.name }}</strong><br>
+          {% for line in legal.address %}{{ line }}{% if not forloop.last %}<br>{% endif %}{% endfor %}
+        </address>
+        <p>{% blocktranslate trimmed with name=legal.name %}{{ SITE_NAME }} and this website are operated by {{ name }}.{% endblocktranslate %}</p>
+
+        <h2>{% translate "Represented by" %}</h2>
+        <p>{{ legal.representative }}</p>
+
+        <h2>{% translate "Contact" %}</h2>
+        <p>
+          {% translate "Email" %}: <a href="mailto:{{ INFO_EMAIL }}">{{ INFO_EMAIL }}</a><br>
+          {% if legal.phone %}{% translate "Phone" %}: {{ legal.phone }}<br>{% endif %}
+          <a href="{% url 'contact' %}">{% translate "Contact form" %}</a>
+        </p>
+
+        {% if legal.register or legal.register_number %}
+        <h2>{% translate "Company register" %}</h2>
+        <p>
+          {{ legal.register }}{% if legal.register and legal.register_number %}<br>{% endif %}
+          {% if legal.register_number %}{% translate "Registration number" %}: {{ legal.register_number }}{% endif %}
+        </p>
+        {% endif %}
+
+        {% if legal.vat_id %}
+        <h2>{% translate "VAT ID" %}</h2>
+        <p>{{ legal.vat_id }}</p>
+        {% endif %}
+
+        <h2>{% translate "Business purpose" %}</h2>
+        <p>{% translate "Consulting on cloud architecture and cybersecurity." %}</p>
+      </article>
+    </div>
+  </section>
+{% endblock %}

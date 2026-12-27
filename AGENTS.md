@@ -210,6 +210,10 @@ configured, so the call site doesn't need to guard.
   starting text is in `core/german_content.py` and only fills blank fields.
 - A blog post appears in German only once its German title and body are filled.
 - Privacy, terms and ads-engine are English only.
+- Legal notice (Impressum): `/impressum/` and `/de/impressum/`, filled from
+  `LEGAL_NOTICE` in `elbrus/settings/base.py`. Until name, address and
+  representative are set, the page is a 404 and neither the footer nor the
+  sitemap links to it. Never fill these in from guesses.
 - Booking calendar text is in `frontend/scheduling-island/src/i18n.ts` (typed, so
   a missing key fails the build). The page passes `data-locale` and the `/de/` API
   addresses; the API answers in the language of its address.

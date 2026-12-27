@@ -34,6 +34,7 @@ PAGES = [
     "/contact/thanks/",
     "/newsletter/",
     "/schedule/",
+    "/impressum/",
 ]
 # English on purpose, linked from German pages.
 ENGLISH_ONLY = ("/privacy/", "/terms/", "/sitemap.xml")

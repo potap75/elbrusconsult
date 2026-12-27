@@ -864,3 +864,46 @@ msgstr "Datenschutzerklärung (auf Englisch)"
 
 msgid "you@example.com"
 msgstr "sie@beispiel.at"
+
+msgid "Legal"
+msgstr "Rechtliches"
+
+msgid "Legal notice"
+msgstr "Impressum"
+
+msgid "Company details and contact information for Elbrus Cloud."
+msgstr "Unternehmensangaben und Kontaktdaten von Elbrus Cloud."
+
+msgid "Who runs this website and how to reach us."
+msgstr "Wer diese Website betreibt und wie Sie uns erreichen."
+
+msgid "Website operator and media owner"
+msgstr "Diensteanbieter und Medieninhaber"
+
+#, python-format
+msgid "%(SITE_NAME)s and this website are operated by %(name)s."
+msgstr "%(SITE_NAME)s und diese Website werden von %(name)s betrieben."
+
+msgid "Represented by"
+msgstr "Vertreten durch"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+msgid "Company register"
+msgstr "Unternehmensregister"
+
+msgid "Registration number"
+msgstr "Registernummer"
+
+msgid "VAT ID"
+msgstr "Umsatzsteuer-Identifikationsnummer"
+
+msgid "Business purpose"
+msgstr "Unternehmensgegenstand"
+
+msgid "Consulting on cloud architecture and cybersecurity."
+msgstr "Beratung zu Cloud-Architektur und Cybersicherheit."
